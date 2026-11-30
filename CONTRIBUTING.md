@@ -1,6 +1,6 @@
 # Contributing to Tiller
 
-Thanks for looking. Tiller is an opinionated SDLC workflow tool for humans and AI
+Thanks for looking. Tiller is a human-centered software factory for people and AI
 coding agents working together. The one-line version and the principles behind
 it live in [AGENTS.md](./AGENTS.md), which orients every contributor, human or
 agent, and is worth reading first. This file is the mechanics: how to build and
