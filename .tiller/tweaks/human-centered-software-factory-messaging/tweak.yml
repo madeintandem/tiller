@@ -1,7 +1,17 @@
 id: TW-1iub5f
 key: tweaks/human-centered-software-factory-messaging
 title: Copy does not name Tiller as a human-centered software factory
-status: proposed
+status: ready
 blocked: false
 started: false
 proposed_by: jc
+accepted_against:
+    spec:
+        kind: git_blob
+        value: git:6fb99cde941e284c7066c88fac76caa1b20fbb08
+        path: .tiller/tweaks/human-centered-software-factory-messaging/tweak.md
+        observed_at: 2026-11-30T08:00:46.601687Z
+    commit:
+        kind: git_commit
+        value: git:7e42318
+        observed_at: 2026-11-30T08:00:46.62497Z
