@@ -3,7 +3,7 @@ title: Concepts
 description: The mental model behind tiller, the tree, the lifecycle and its gates, who does what, drift and amendments, and the surfaces, with diagrams.
 ---
 
-Tiller holds the structure, the gates, and the state of a software project. The agent does the reasoning. The human approves at the gates. Everything below is that one sentence, unpacked.
+Tiller is a human-centered software factory: every piece of work moves through the same steps and the same checks, and a person makes the call at each gate. Tiller holds the structure, the gates, and the state of a software project. The agent does the reasoning. The human approves at the gates. Everything below is that one sentence, unpacked.
 
 ## The tree
 

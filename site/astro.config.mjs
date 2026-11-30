@@ -23,7 +23,7 @@ export default defineConfig({
         replacesTitle: false,
       },
       description:
-        'Tiller helps a team of people and coding agents deliver high-quality software fast, with the confidence to ship it.',
+        'Tiller is a human-centered software factory: a team of people and coding agents shipping high-quality software fast, with a person making every call that matters.',
       // The link preview, rendered by screenshots/shoot-social.mjs. Starlight sets twitter:card itself.
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://madeintandem.github.io/tiller/social-preview.png' } },

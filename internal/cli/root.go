@@ -22,9 +22,10 @@ const version = "1.1.0"
 func NewRootCmd() *cobra.Command {
 	root := &cobra.Command{
 		Use:   "tiller",
-		Short: "Tiller drives an SDLC workflow for humans and AI coding agents.",
-		Long: "Tiller is a single-binary SDLC workflow tool. It guides humans and AI\n" +
-			"coding agents through a guided build loop over a file-backed workspace.",
+		Short: "Tiller is a human-centered software factory for people and AI coding agents.",
+		Long: "Tiller is a human-centered software factory in a single binary. It guides\n" +
+			"people and AI coding agents through a gated build loop over a file-backed\n" +
+			"workspace, with a person making the call at each gate.",
 		Version: version,
 		// The CLI owns exit-code mapping in Run, so cobra should neither print
 		// usage on every error nor print the error itself.

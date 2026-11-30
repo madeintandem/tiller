@@ -5,16 +5,18 @@
   <img src="./tiller-logo.svg" alt="Tiller boat and wave logo" width="240" />
 </picture>
 
+**Tiller - a human-centered software factory**
+
 [![CI](https://github.com/madeintandem/tiller/actions/workflows/ci.yml/badge.svg)](https://github.com/madeintandem/tiller/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](./LICENSE)
 
 **Your team and your agents, shipping software you'd put your name on.**
 
-Tiller helps a team of people and coding agents deliver high-quality software
-fast, with the confidence to ship it. It's one binary, a CLI with agent skills
-and a local console, that keeps the plan, the checks, and the state of a
-project as plain files in your repo. Your agent does the work. A person makes
-the calls.
+Tiller is a human-centered software factory: a team of people and coding agents
+shipping high-quality software fast, with a person making every call that
+matters. It's one binary, a CLI with agent skills and a local console, that
+keeps the plan, the checks, and the state of a project as plain files in your
+repo.
 
 [Website](https://madeintandem.github.io/tiller/) ·
 [Quickstart](https://madeintandem.github.io/tiller/quickstart/) ·
@@ -117,6 +119,10 @@ the files, and skills served by the binary.
 Tiller itself never branches, pushes, or merges. Git stays yours.
 
 ## Where it fits
+
+Tiller is a factory because every piece of work moves through the same steps
+and the same checks. It is human-centered because a person makes the call at
+each gate.
 
 Tiller is for building products. Finding them is a different job.
 

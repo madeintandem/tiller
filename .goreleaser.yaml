@@ -103,7 +103,7 @@ homebrew_casks:
     commit_msg_template: "tiller {{ .Tag }}"
     homepage: https://github.com/madeintandem/tiller
     # brew style: under 80 characters and no leading article.
-    description: "Opinionated SDLC workflow tool for humans and AI coding agents"
+    description: "Human-centered software factory for teams and AI coding agents"
     binaries:
       - tiller
     # postflight_steps, not the deprecated postflight block. Homebrew older

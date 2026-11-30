@@ -16,7 +16,7 @@ Orientation for any coding agent or contributor working in this repo. Read this 
 
 ## What Tiller is
 
-Tiller is an opinionated SDLC workflow tool for humans and AI coding agents working together. It organizes what a software project needs to stay coherent: specifications, decomposition, planning, execution tracking, and documentation that stays in agreement with the code. The whole thing rests on one conviction: design, planning, specs, and docs should live with the code, in the repo, under git, not in a separate database or a tool you tab away to.
+Tiller is a human-centered software factory: an opinionated workflow in which people and AI coding agents build software together, with a person making the call at each gate. It organizes what a software project needs to stay coherent: specifications, decomposition, planning, execution tracking, and documentation that stays in agreement with the code. The whole thing rests on one conviction: design, planning, specs, and docs should live with the code, in the repo, under git, not in a separate database or a tool you tab away to.
 
 Tiller is designed around three surfaces. A CLI and a set of skills plug into a coding agent's harness (Claude Code, Codex, Pi, and the like). A read-only local web console (`tiller serve`) is the human-in-the-loop surface for watching progress, seeing what needs a decision, and reading the gates; every action it shows is a CLI command to run. Write actions in the console are planned and will map one-to-one onto CLI commands (see the [roadmap](docs/roadmap.md#not-built-yet)).
 

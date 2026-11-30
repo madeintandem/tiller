@@ -18,6 +18,7 @@ func TestRootHelpExecutes(t *testing.T) {
 	require.Equal(t, 0, code, "--help should exit cleanly")
 	require.Empty(t, stderr)
 	require.Contains(t, out, "tiller", "help output should name the tiller binary")
+	require.Contains(t, out, "human-centered software factory", "help output should name what Tiller is")
 }
 
 // TestRunHelpExitZero confirms the Run helper maps --help to exit code 0.
