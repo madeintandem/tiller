@@ -1,0 +1,14 @@
+id: EV-2eey7r
+type: order.tasks
+at: 2026-12-03T20:06:02.107464Z
+contributor: jc
+command: order task T-7k4vsp T-zgncha T-fxr88r
+targets:
+    - F-dgfk95
+after:
+    order:
+        - T-7k4vsp
+        - T-zgncha
+        - T-fxr88r
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/feature.yml

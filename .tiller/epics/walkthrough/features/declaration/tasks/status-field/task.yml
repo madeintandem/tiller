@@ -1,0 +1,9 @@
+id: T-zgncha
+key: walkthrough/declaration/status-field
+title: Report the walkthrough declaration in status
+status: proposed
+blocked: false
+started: false
+proposed_by: jc
+depends_on:
+    - T-7k4vsp
