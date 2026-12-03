@@ -19,6 +19,57 @@ docs:
           value: git:23b9b617bfde8c793d859f869e74b74e54d5c60a
           path: docs/spec/cli-surface.md
           observed_at: 2026-11-14T23:09:09.930784Z
+      confirmed:
+        commit:
+            kind: git_commit
+            value: git:791ac64
+            observed_at: 2026-12-03T19:36:20.988429Z
+        surfaces:
+            - path: internal/skills
+              kind: git_tree
+              value: git:6908a81c31309198d77c3b3d1c47c1674543f95c
+              inventory:
+                - internal/skills/amend/SKILL.md
+                - internal/skills/capture/SKILL.md
+                - internal/skills/code-review/SKILL.md
+                - internal/skills/code_review_selection_test.go
+                - internal/skills/decompose/SKILL.md
+                - internal/skills/derive-baseline/SKILL.md
+                - internal/skills/design-brief/SKILL.md
+                - internal/skills/execute/SKILL.md
+                - internal/skills/instruction_contract_test.go
+                - internal/skills/mend-drift/SKILL.md
+                - internal/skills/orient/SKILL.md
+                - internal/skills/skills.go
+                - internal/skills/skills_test.go
+                - internal/skills/specify/SKILL.md
+                - internal/skills/upgrade/SKILL.md
+              observed_at: 2026-12-03T19:36:20.988429Z
+            - path: internal/gen/orientation.go
+              kind: git_blob
+              value: git:b1895dd3131df46f3161a1da2eaaf3da172d3afb
+              inventory:
+                - internal/gen/orientation.go
+              observed_at: 2026-12-03T19:36:20.988429Z
+            - path: internal/gen/orientation_test.go
+              kind: git_blob
+              value: git:9ae3aa927a7344e2ac8ed055004e92cfa8daa8a5
+              inventory:
+                - internal/gen/orientation_test.go
+              observed_at: 2026-12-03T19:36:20.988429Z
+            - path: internal/gen/join.go
+              kind: git_blob
+              value: git:e2484b582a76e6a7b4a467711201dbe4d9578d99
+              inventory:
+                - internal/gen/join.go
+              observed_at: 2026-12-03T19:36:20.988429Z
+            - path: internal/gen/join_test.go
+              kind: git_blob
+              value: git:a4b2249b2e0144c3a6d05de5dab56c45608bb456
+              inventory:
+                - internal/gen/join_test.go
+              observed_at: 2026-12-03T19:36:20.988429Z
+        by: jc
     - path: as-is/store-and-events.md
       describes:
         - internal/store
@@ -42,6 +93,108 @@ docs:
           value: git:f39d8f461fc0da62b78f8d98607f9524a8f13f53
           path: docs/spec/ui-surface.md
           observed_at: 2026-11-14T23:09:10.029128Z
+      confirmed:
+        commit:
+            kind: git_commit
+            value: git:791ac64
+            observed_at: 2026-12-03T19:36:33.824278Z
+        surfaces:
+            - path: internal/store
+              kind: git_tree
+              value: git:db9e0959df56a88c1ade4a4b91358432c27e745e
+              inventory:
+                - internal/store/amendment.go
+                - internal/store/amendment_test.go
+                - internal/store/baseline.go
+                - internal/store/baseline_presence.go
+                - internal/store/baseline_test.go
+                - internal/store/baseline_title_test.go
+                - internal/store/batch.go
+                - internal/store/batch_test.go
+                - internal/store/contributor_migration.go
+                - internal/store/contributor_migration_test.go
+                - internal/store/durability.go
+                - internal/store/durability_test.go
+                - internal/store/eval.go
+                - internal/store/eval_test.go
+                - internal/store/gates.go
+                - internal/store/gates_test.go
+                - internal/store/generation_race_test.go
+                - internal/store/historical_policy.go
+                - internal/store/identity.go
+                - internal/store/identity_test.go
+                - internal/store/local_settings.go
+                - internal/store/local_settings_test.go
+                - internal/store/manifest.go
+                - internal/store/manifest_test.go
+                - internal/store/mutation.go
+                - internal/store/node.go
+                - internal/store/node_inventory_test.go
+                - internal/store/node_test.go
+                - internal/store/order.go
+                - internal/store/order_test.go
+                - internal/store/ownership.go
+                - internal/store/ownership_test.go
+                - internal/store/recovered_review.go
+                - internal/store/recovered_review_test.go
+                - internal/store/recovered_shelf_review.go
+                - internal/store/recovered_shelf_review_test.go
+                - internal/store/repository_reader.go
+                - internal/store/repository_reader_test.go
+                - internal/store/review_fixes_test.go
+                - internal/store/reviewgrain.go
+                - internal/store/reviewgrain_test.go
+                - internal/store/revision.go
+                - internal/store/revision_test.go
+                - internal/store/rooted.go
+                - internal/store/severity.go
+                - internal/store/severity_test.go
+                - internal/store/shelf.go
+                - internal/store/shelf_test.go
+                - internal/store/snapshot_race_test.go
+                - internal/store/state_confinement_test.go
+                - internal/store/state_io.go
+                - internal/store/testdata/tiller-bad.yml
+                - internal/store/testdata/tiller.yml
+                - internal/store/tobe_design.go
+                - internal/store/tobe_design_test.go
+                - internal/store/tree.go
+                - internal/store/tree_key_hierarchy_test.go
+                - internal/store/tree_test.go
+                - internal/store/workitem.go
+                - internal/store/workitem_test.go
+                - internal/store/write.go
+                - internal/store/write_test.go
+              observed_at: 2026-12-03T19:36:33.824278Z
+            - path: internal/core/events
+              kind: git_tree
+              value: git:0528cf3db949e985cfd924ba02140d2f0332ea42
+              inventory:
+                - internal/core/events/cache.go
+                - internal/core/events/cache_test.go
+                - internal/core/events/events.go
+                - internal/core/events/events_test.go
+                - internal/core/events/segment.go
+                - internal/core/events/segment_numbers_test.go
+                - internal/core/events/segment_test.go
+              observed_at: 2026-12-03T19:36:33.824278Z
+            - path: internal/id
+              kind: git_tree
+              value: git:3570f632e60180611c5fd45c548e18cf525df66c
+              inventory:
+                - internal/id/id.go
+                - internal/id/id_test.go
+              observed_at: 2026-12-03T19:36:33.824278Z
+            - path: internal/rootpath
+              kind: git_tree
+              value: git:730eda6ca284dd45e013814de2ac7dc86b2b8000
+              inventory:
+                - internal/rootpath/reader.go
+                - internal/rootpath/reader_internal_test.go
+                - internal/rootpath/reader_test.go
+                - internal/rootpath/rootpath.go
+              observed_at: 2026-12-03T19:36:33.824278Z
+        by: jc
     - path: as-is/lifecycle-and-gates.md
       describes:
         - internal/core/mutate
@@ -94,6 +247,429 @@ docs:
           value: git:c9973ecf3aee4b5995380b92d541f517730c583e
           path: docs/spec/distribution.md
           observed_at: 2026-11-14T23:09:10.133601Z
+      confirmed:
+        commit:
+            kind: git_commit
+            value: git:791ac64
+            observed_at: 2026-12-03T19:36:53.714459Z
+        surfaces:
+            - path: internal/core/mutate
+              kind: git_tree
+              value: git:aaf6cfe82b2da8369dd609241a5456584b21e49f
+              inventory:
+                - internal/core/mutate/acceptance_expiry.go
+                - internal/core/mutate/acceptance_expiry_test.go
+                - internal/core/mutate/add.go
+                - internal/core/mutate/add_test.go
+                - internal/core/mutate/add_workitem.go
+                - internal/core/mutate/add_workitem_test.go
+                - internal/core/mutate/amendment.go
+                - internal/core/mutate/amendment_approve.go
+                - internal/core/mutate/amendment_approve_test.go
+                - internal/core/mutate/amendment_correct_eval.go
+                - internal/core/mutate/amendment_correct_eval_internal_test.go
+                - internal/core/mutate/amendment_correct_eval_test.go
+                - internal/core/mutate/amendment_hold_doors_test.go
+                - internal/core/mutate/amendment_landed.go
+                - internal/core/mutate/amendment_move.go
+                - internal/core/mutate/amendment_move_apply.go
+                - internal/core/mutate/amendment_move_guards.go
+                - internal/core/mutate/amendment_move_guards_test.go
+                - internal/core/mutate/amendment_move_locators.go
+                - internal/core/mutate/amendment_move_references.go
+                - internal/core/mutate/amendment_move_test.go
+                - internal/core/mutate/amendment_propose.go
+                - internal/core/mutate/amendment_propose_test.go
+                - internal/core/mutate/amendment_reapprove_test.go
+                - internal/core/mutate/amendment_stage_correct_eval.go
+                - internal/core/mutate/amendment_stage_correct_eval_test.go
+                - internal/core/mutate/amendment_test.go
+                - internal/core/mutate/amendment_validity.go
+                - internal/core/mutate/amendment_validity_test.go
+                - internal/core/mutate/artifact_gate_test.go
+                - internal/core/mutate/assumption.go
+                - internal/core/mutate/assumption_test.go
+                - internal/core/mutate/attach.go
+                - internal/core/mutate/attach_test.go
+                - internal/core/mutate/attest.go
+                - internal/core/mutate/attest_branch.go
+                - internal/core/mutate/attest_branch_test.go
+                - internal/core/mutate/attest_test.go
+                - internal/core/mutate/attest_workitem_test.go
+                - internal/core/mutate/batch.go
+                - internal/core/mutate/batch_test.go
+                - internal/core/mutate/batch_transition.go
+                - internal/core/mutate/check.go
+                - internal/core/mutate/check_evals_gate_test.go
+                - internal/core/mutate/check_test.go
+                - internal/core/mutate/check_tweak_test.go
+                - internal/core/mutate/check_workitem.go
+                - internal/core/mutate/check_workitem_test.go
+                - internal/core/mutate/claim.go
+                - internal/core/mutate/claim_test.go
+                - internal/core/mutate/claim_workitem.go
+                - internal/core/mutate/claim_workitem_test.go
+                - internal/core/mutate/commit.go
+                - internal/core/mutate/compact.go
+                - internal/core/mutate/compact_internal_test.go
+                - internal/core/mutate/compact_numbers_test.go
+                - internal/core/mutate/compact_test.go
+                - internal/core/mutate/configure.go
+                - internal/core/mutate/configure_test.go
+                - internal/core/mutate/correct_tweak_test.go
+                - internal/core/mutate/depends.go
+                - internal/core/mutate/depends_test.go
+                - internal/core/mutate/design.go
+                - internal/core/mutate/design_approve.go
+                - internal/core/mutate/design_approve_test.go
+                - internal/core/mutate/design_paths.go
+                - internal/core/mutate/design_test.go
+                - internal/core/mutate/errors.go
+                - internal/core/mutate/eval.go
+                - internal/core/mutate/eval_evidence_test.go
+                - internal/core/mutate/eval_reuse_test.go
+                - internal/core/mutate/feature_prerequisite_start_test.go
+                - internal/core/mutate/gate_eligibility_test.go
+                - internal/core/mutate/gate_provenance_test.go
+                - internal/core/mutate/gate_reuse.go
+                - internal/core/mutate/gate_reuse_config_internal_test.go
+                - internal/core/mutate/gate_reuse_test.go
+                - internal/core/mutate/gate_scoping_test.go
+                - internal/core/mutate/grade.go
+                - internal/core/mutate/grade_test.go
+                - internal/core/mutate/guard_internal_test.go
+                - internal/core/mutate/intake_design.go
+                - internal/core/mutate/migrate.go
+                - internal/core/mutate/migrate_contributor_test.go
+                - internal/core/mutate/migrate_ownership.go
+                - internal/core/mutate/migrate_ownership_test.go
+                - internal/core/mutate/migrate_recovery_test.go
+                - internal/core/mutate/migrate_test.go
+                - internal/core/mutate/order.go
+                - internal/core/mutate/order_test.go
+                - internal/core/mutate/order_workitem.go
+                - internal/core/mutate/order_workitem_test.go
+                - internal/core/mutate/owner_test.go
+                - internal/core/mutate/ownership_boundary_test.go
+                - internal/core/mutate/plan_gate_questions_test.go
+                - internal/core/mutate/prose_stub_test.go
+                - internal/core/mutate/question.go
+                - internal/core/mutate/question_blocks.go
+                - internal/core/mutate/question_blocks_test.go
+                - internal/core/mutate/question_test.go
+                - internal/core/mutate/recover_review.go
+                - internal/core/mutate/recover_review_evidence.go
+                - internal/core/mutate/recover_review_history.go
+                - internal/core/mutate/recover_review_test.go
+                - internal/core/mutate/recover_shelf_review.go
+                - internal/core/mutate/recover_shelf_review_test.go
+                - internal/core/mutate/recovered_evidence_cache.go
+                - internal/core/mutate/recovered_evidence_cache_test.go
+                - internal/core/mutate/remove.go
+                - internal/core/mutate/remove_amendment_snapshot_internal_test.go
+                - internal/core/mutate/remove_internal_test.go
+                - internal/core/mutate/remove_test.go
+                - internal/core/mutate/remove_workitem.go
+                - internal/core/mutate/remove_workitem_test.go
+                - internal/core/mutate/rename.go
+                - internal/core/mutate/rename_test.go
+                - internal/core/mutate/rename_workitem_test.go
+                - internal/core/mutate/resolve.go
+                - internal/core/mutate/resolve_test.go
+                - internal/core/mutate/retired_board_test.go
+                - internal/core/mutate/review_grain_atomic_test.go
+                - internal/core/mutate/review_grain_change.go
+                - internal/core/mutate/review_grain_change_test.go
+                - internal/core/mutate/review_grain_reads.go
+                - internal/core/mutate/review_grain_refs.go
+                - internal/core/mutate/roster.go
+                - internal/core/mutate/roster_test.go
+                - internal/core/mutate/severity.go
+                - internal/core/mutate/shelf_internal_test.go
+                - internal/core/mutate/shelf_safety_test.go
+                - internal/core/mutate/spec_revalidation_test.go
+                - internal/core/mutate/spec_warnings_test.go
+                - internal/core/mutate/started_grain_test.go
+                - internal/core/mutate/started_history_internal_test.go
+                - internal/core/mutate/state_reads.go
+                - internal/core/mutate/state_reads_test.go
+                - internal/core/mutate/submit_node.go
+                - internal/core/mutate/submit_node_test.go
+                - internal/core/mutate/surface.go
+                - internal/core/mutate/surface_test.go
+                - internal/core/mutate/sync.go
+                - internal/core/mutate/sync_integration_revision_test.go
+                - internal/core/mutate/sync_internal_test.go
+                - internal/core/mutate/sync_late_work_test.go
+                - internal/core/mutate/sync_nested_test.go
+                - internal/core/mutate/sync_recovered.go
+                - internal/core/mutate/sync_recovered_test.go
+                - internal/core/mutate/sync_task_branches_test.go
+                - internal/core/mutate/sync_test.go
+                - internal/core/mutate/sync_tweak_test.go
+                - internal/core/mutate/sync_workitem.go
+                - internal/core/mutate/sync_workitem_test.go
+                - internal/core/mutate/task_aggregate.go
+                - internal/core/mutate/task_aggregate_adopt_test.go
+                - internal/core/mutate/task_branches.go
+                - internal/core/mutate/task_branches_test.go
+                - internal/core/mutate/testdata/check_task_gates.yml
+                - internal/core/mutate/transfer.go
+                - internal/core/mutate/transfer_relationships.go
+                - internal/core/mutate/transfer_snapshot.go
+                - internal/core/mutate/transfer_test.go
+                - internal/core/mutate/transition.go
+                - internal/core/mutate/transition_review_grain_test.go
+                - internal/core/mutate/transition_test.go
+                - internal/core/mutate/transition_tweak_test.go
+                - internal/core/mutate/transition_workitem.go
+                - internal/core/mutate/transition_workitem_test.go
+                - internal/core/mutate/unlink.go
+                - internal/core/mutate/unlink_test.go
+                - internal/core/mutate/unrecorded_merge.go
+                - internal/core/mutate/unrecorded_merge_internal_test.go
+                - internal/core/mutate/unrecorded_merge_test.go
+                - internal/core/mutate/workflow.go
+                - internal/core/mutate/workflow_recovery_test.go
+                - internal/core/mutate/workitem.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/core/gates
+              kind: git_tree
+              value: git:87b1a46d5079e2094e6fe748dd20237dbc2c239b
+              inventory:
+                - internal/core/gates/eval.go
+                - internal/core/gates/eval_test.go
+                - internal/core/gates/preserve.go
+                - internal/core/gates/preserve_test.go
+                - internal/core/gates/reuse.go
+                - internal/core/gates/reuse_test.go
+                - internal/core/gates/run.go
+                - internal/core/gates/run_test.go
+                - internal/core/gates/testdata/rubric_packet.json
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/core/lifecycle
+              kind: git_tree
+              value: git:e6d3b8cd1a1d7e220b4c9bb556b6f5010a38f34d
+              inventory:
+                - internal/core/lifecycle/lifecycle.go
+                - internal/core/lifecycle/lifecycle_test.go
+                - internal/core/lifecycle/table.go
+                - internal/core/lifecycle/vocabulary_internal_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/core/drift
+              kind: git_tree
+              value: git:33c134f81698eb3f1be5aa170ab6ddcc8f1628b6
+              inventory:
+                - internal/core/drift/active_basis_paths_test.go
+                - internal/core/drift/active_basis_status.go
+                - internal/core/drift/active_basis_status_test.go
+                - internal/core/drift/artifact_guard_test.go
+                - internal/core/drift/design.go
+                - internal/core/drift/design_test.go
+                - internal/core/drift/design_title_test.go
+                - internal/core/drift/drift.go
+                - internal/core/drift/drift_test.go
+                - internal/core/drift/multi_ref_test.go
+                - internal/core/drift/nested_project_test.go
+                - internal/core/drift/stale_spec_detail_internal_test.go
+                - internal/core/drift/stale_spec_filters_test.go
+                - internal/core/drift/vocabulary_internal_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/core/readiness
+              kind: git_tree
+              value: git:483f5c3f04938d403d6d921b5b87f4a186540724
+              inventory:
+                - internal/core/readiness/baseline_test.go
+                - internal/core/readiness/cancelled_cycles_test.go
+                - internal/core/readiness/cycles.go
+                - internal/core/readiness/execution_cycles_test.go
+                - internal/core/readiness/readiness.go
+                - internal/core/readiness/readiness_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/core/resolve
+              kind: git_tree
+              value: git:2ccc4ecf9934f16d67e2d99c5972cea16c4ec66f
+              inventory:
+                - internal/core/resolve/resolve.go
+                - internal/core/resolve/resolve_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/core/review
+              kind: git_tree
+              value: git:f78197aaaedc0d8ee642bd7ad324e6df2d7eb701
+              inventory:
+                - internal/core/review/review.go
+                - internal/core/review/review_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/workflow
+              kind: git_tree
+              value: git:f188384446d6d0b18a06503497adf0d4e166e454
+              inventory:
+                - internal/workflow/amendment_hold_test.go
+                - internal/workflow/closeout_reasons_test.go
+                - internal/workflow/closeout_text.go
+                - internal/workflow/closeout_text_test.go
+                - internal/workflow/handoff_test.go
+                - internal/workflow/recovered_closeout.go
+                - internal/workflow/recovery.go
+                - internal/workflow/workflow.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/readinput
+              kind: git_tree
+              value: git:1108f228710c43e4c260777af9d62a5d36e42b76
+              inventory:
+                - internal/readinput/contract_cache.go
+                - internal/readinput/contract_cache_test.go
+                - internal/readinput/contract_freshness_test.go
+                - internal/readinput/next_test.go
+                - internal/readinput/relationships.go
+                - internal/readinput/relationships_test.go
+                - internal/readinput/workflow.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/evalref
+              kind: git_tree
+              value: git:27177eb8e9ebd3616cdbc44ff1f3ffd9a749c896
+              inventory:
+                - internal/evalref/ref.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/activity.go
+              kind: git_blob
+              value: git:53cc1b0a7d461beec78780eeaabf6e3b1add69d8
+              inventory:
+                - internal/gen/activity.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/activity_test.go
+              kind: git_blob
+              value: git:274399d7697f2d2c85c9ed4a8a41d35105418cc9
+              inventory:
+                - internal/gen/activity_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/amendment_hold.go
+              kind: git_blob
+              value: git:58bd80e310f2b0ce13e3491ae1ef3fe36e321fb6
+              inventory:
+                - internal/gen/amendment_hold.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/amendment_hold_test.go
+              kind: git_blob
+              value: git:0d017e25031852369c6c0e41ad6c1c74837ba90d
+              inventory:
+                - internal/gen/amendment_hold_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/execution_cycles.go
+              kind: git_blob
+              value: git:e9a987f5ed8bbe14464ef914acb497d3cdfa3e08
+              inventory:
+                - internal/gen/execution_cycles.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/execution_cycles_test.go
+              kind: git_blob
+              value: git:589be532fea334ab8a4b23df7324927a859880e1
+              inventory:
+                - internal/gen/execution_cycles_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/execution_review_cycles_test.go
+              kind: git_blob
+              value: git:c957e36810cf692da5bde512c08d243437f6ea91
+              inventory:
+                - internal/gen/execution_review_cycles_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/held.go
+              kind: git_blob
+              value: git:feac4aeef554cb25050fca3e0b2c1b9ac9a5e35e
+              inventory:
+                - internal/gen/held.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/held_test.go
+              kind: git_blob
+              value: git:5a3eb3bb2019ff950db5f39dd9893c52c316e364
+              inventory:
+                - internal/gen/held_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/label.go
+              kind: git_blob
+              value: git:13376722a85cd923d51e5b06c6228cc2b4a67937
+              inventory:
+                - internal/gen/label.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/label_test.go
+              kind: git_blob
+              value: git:4c6b3c5f98a8d464b3b985a952abf0ee7e952088
+              inventory:
+                - internal/gen/label_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/order.go
+              kind: git_blob
+              value: git:000de051048efebda01c76665715ade7d52e120a
+              inventory:
+                - internal/gen/order.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/order_test.go
+              kind: git_blob
+              value: git:9b9a9c6e8b513ed454ab48f6822a6fb4a6636f00
+              inventory:
+                - internal/gen/order_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/order_cycles.go
+              kind: git_blob
+              value: git:60c13d8d891bc44dd41563e0830db329b76f83b2
+              inventory:
+                - internal/gen/order_cycles.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/preference.go
+              kind: git_blob
+              value: git:8949b89e8c6cb44ff41b9e36e8a2e5cf6549b95e
+              inventory:
+                - internal/gen/preference.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/prose.go
+              kind: git_blob
+              value: git:98011e82e01a6d0f4a465158c5c9d0130674764d
+              inventory:
+                - internal/gen/prose.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/prose_test.go
+              kind: git_blob
+              value: git:70c9274d7d0c0a8bf76359bc028fa651541a4dc3
+              inventory:
+                - internal/gen/prose_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/question_blockers.go
+              kind: git_blob
+              value: git:d3a2b0021de472174ca83bd87a86a14f94842520
+              inventory:
+                - internal/gen/question_blockers.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/question_blockers_test.go
+              kind: git_blob
+              value: git:6da74c3d68a48c40cca0c9dba6dc42fe348d56e8
+              inventory:
+                - internal/gen/question_blockers_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/tree.go
+              kind: git_blob
+              value: git:8b30729a6fc1bcbec6801fd5217c7a41436aba3d
+              inventory:
+                - internal/gen/tree.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/tree_test.go
+              kind: git_blob
+              value: git:99947dfc3c15d9cce387b0ca062dfadaab6ebc8e
+              inventory:
+                - internal/gen/tree_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/workitem.go
+              kind: git_blob
+              value: git:eb1039375e49e2232c8cd610f7176596f3ecd7ed
+              inventory:
+                - internal/gen/workitem.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+            - path: internal/gen/workitem_test.go
+              kind: git_blob
+              value: git:6d315698f0130e9b68350017c7f77f5328a6f405
+              inventory:
+                - internal/gen/workitem_test.go
+              observed_at: 2026-12-03T19:36:53.714459Z
+        by: jc
     - path: as-is/cli.md
       describes:
         - cmd
@@ -116,6 +692,209 @@ docs:
           value: git:186ec18548f277aa8c591b25d1924e21c8ef8b1b
           path: CONTRIBUTING.md
           observed_at: 2026-11-14T23:09:10.235368Z
+      confirmed:
+        commit:
+            kind: git_commit
+            value: git:791ac64
+            observed_at: 2026-12-03T19:37:03.267387Z
+        surfaces:
+            - path: cmd
+              kind: git_tree
+              value: git:52a429e68ad82aad4c6861710731b30f5d5dc7fc
+              inventory:
+                - cmd/tiller/main.go
+              observed_at: 2026-12-03T19:37:03.267387Z
+            - path: internal/cli
+              kind: git_tree
+              value: git:52255d213286bac9a66528ad281fcee8c0d1ace3
+              inventory:
+                - internal/cli/add.go
+                - internal/cli/add_test.go
+                - internal/cli/amendment_cmds.go
+                - internal/cli/amendment_cmds_test.go
+                - internal/cli/amendment_correct_eval_cmds_test.go
+                - internal/cli/amendment_hold_read_test.go
+                - internal/cli/amendment_reapprove_cmds_test.go
+                - internal/cli/attest.go
+                - internal/cli/attest_test.go
+                - internal/cli/attest_workitem_test.go
+                - internal/cli/baseline_readout_test.go
+                - internal/cli/batch.go
+                - internal/cli/batch_cmd.go
+                - internal/cli/batch_cmd_test.go
+                - internal/cli/batch_test.go
+                - internal/cli/branch_errors.go
+                - internal/cli/cancel_test.go
+                - internal/cli/check.go
+                - internal/cli/check_cycles_test.go
+                - internal/cli/check_readiness.go
+                - internal/cli/check_test.go
+                - internal/cli/claim.go
+                - internal/cli/claim_test.go
+                - internal/cli/compact.go
+                - internal/cli/compact_test.go
+                - internal/cli/configure.go
+                - internal/cli/configure_test.go
+                - internal/cli/contributor.go
+                - internal/cli/contributor_test.go
+                - internal/cli/dependency_cycles.go
+                - internal/cli/dependency_cycles_test.go
+                - internal/cli/depends_cli_test.go
+                - internal/cli/design_cmds.go
+                - internal/cli/design_cmds_test.go
+                - internal/cli/drift.go
+                - internal/cli/drift_design_test.go
+                - internal/cli/drift_test.go
+                - internal/cli/e2e_amend_test.go
+                - internal/cli/e2e_contributor_lifecycle_test.go
+                - internal/cli/e2e_contributor_registration_test.go
+                - internal/cli/e2e_done_test.go
+                - internal/cli/e2e_intake_test.go
+                - internal/cli/e2e_late_work_test.go
+                - internal/cli/envelope.go
+                - internal/cli/envelope_test.go
+                - internal/cli/eval.go
+                - internal/cli/eval_test.go
+                - internal/cli/gitignore.go
+                - internal/cli/gitignore_test.go
+                - internal/cli/grade.go
+                - internal/cli/grade_test.go
+                - internal/cli/guide.go
+                - internal/cli/guide_suggest_test.go
+                - internal/cli/guide_test.go
+                - internal/cli/identity_resolution_test.go
+                - internal/cli/import_docs.go
+                - internal/cli/init.go
+                - internal/cli/init_import_overlap_test.go
+                - internal/cli/init_orientation_test.go
+                - internal/cli/init_test.go
+                - internal/cli/intake.go
+                - internal/cli/intake_test.go
+                - internal/cli/integration_branch.go
+                - internal/cli/join.go
+                - internal/cli/join_test.go
+                - internal/cli/lifecycle_cmds.go
+                - internal/cli/lifecycle_cmds_test.go
+                - internal/cli/link.go
+                - internal/cli/link_test.go
+                - internal/cli/ls.go
+                - internal/cli/ls_test.go
+                - internal/cli/maintenance.go
+                - internal/cli/maintenance_result.go
+                - internal/cli/maintenance_test.go
+                - internal/cli/migrate.go
+                - internal/cli/migrate_review.go
+                - internal/cli/migrate_review_test.go
+                - internal/cli/migrate_test.go
+                - internal/cli/next.go
+                - internal/cli/next_after_test.go
+                - internal/cli/next_render.go
+                - internal/cli/next_test.go
+                - internal/cli/order.go
+                - internal/cli/order_cmd_test.go
+                - internal/cli/order_read_test.go
+                - internal/cli/plan_gate_questions_test.go
+                - internal/cli/progress.go
+                - internal/cli/project_refresh.go
+                - internal/cli/project_refresh_test.go
+                - internal/cli/query_cmd.go
+                - internal/cli/query_cmd_test.go
+                - internal/cli/question.go
+                - internal/cli/question_cancel.go
+                - internal/cli/question_cancel_test.go
+                - internal/cli/question_links.go
+                - internal/cli/question_links_test.go
+                - internal/cli/question_test.go
+                - internal/cli/queue.go
+                - internal/cli/queue_test.go
+                - internal/cli/readout.go
+                - internal/cli/readout_compaction_test.go
+                - internal/cli/readout_e2e_test.go
+                - internal/cli/readout_gate.go
+                - internal/cli/readout_gate_test.go
+                - internal/cli/readout_observed_test.go
+                - internal/cli/readout_render.go
+                - internal/cli/readout_render_test.go
+                - internal/cli/readout_test.go
+                - internal/cli/reads_test.go
+                - internal/cli/recover_review.go
+                - internal/cli/recover_review_test.go
+                - internal/cli/recover_shelf_review_test.go
+                - internal/cli/recovered_read_test.go
+                - internal/cli/refs_blocked_test.go
+                - internal/cli/refs_test.go
+                - internal/cli/remove.go
+                - internal/cli/remove_test.go
+                - internal/cli/rename.go
+                - internal/cli/rename_test.go
+                - internal/cli/requires.go
+                - internal/cli/requires_test.go
+                - internal/cli/resolve_cmd.go
+                - internal/cli/resolve_cmd_test.go
+                - internal/cli/review_contracts_test.go
+                - internal/cli/root.go
+                - internal/cli/root_test.go
+                - internal/cli/search_cmd.go
+                - internal/cli/search_cmd_test.go
+                - internal/cli/serve_cmd.go
+                - internal/cli/serve_cmd_test.go
+                - internal/cli/serve_help_visit_test.go
+                - internal/cli/show.go
+                - internal/cli/spec_warnings_test.go
+                - internal/cli/state_boundary_test.go
+                - internal/cli/status.go
+                - internal/cli/status_basis_done_test.go
+                - internal/cli/status_test.go
+                - internal/cli/status_workflow_line_test.go
+                - internal/cli/surface_cli_test.go
+                - internal/cli/sync.go
+                - internal/cli/sync_compact_test.go
+                - internal/cli/sync_followups.go
+                - internal/cli/sync_recovery_test.go
+                - internal/cli/sync_reopened_test.go
+                - internal/cli/sync_test.go
+                - internal/cli/sync_unrecorded.go
+                - internal/cli/sync_unrecorded_test.go
+                - internal/cli/testdata/ls_features_draft.json
+                - internal/cli/testdata/readout_correction.golden.md
+                - internal/cli/testdata/readout_decompose.golden.md
+                - internal/cli/testdata/show_feature.json
+                - internal/cli/testdata/show_feature_enriched.json
+                - internal/cli/testdata/status_feature.json
+                - internal/cli/testdata/tree.json
+                - internal/cli/testdata/tree_default.txt
+                - internal/cli/testdata/tree_files.txt
+                - internal/cli/testdata/tree_status.txt
+                - internal/cli/testdata/tree_subtree.txt
+                - internal/cli/transfer.go
+                - internal/cli/transfer_test.go
+                - internal/cli/tree.go
+                - internal/cli/tree_layout_test.go
+                - internal/cli/tree_test.go
+                - internal/cli/tty.go
+                - internal/cli/tty_test.go
+                - internal/cli/unlink.go
+                - internal/cli/unlink_surface_test.go
+                - internal/cli/unlink_test.go
+                - internal/cli/unpushed_review.go
+                - internal/cli/upgrade.go
+                - internal/cli/upgrade_child.go
+                - internal/cli/upgrade_child_test.go
+                - internal/cli/upgrade_test.go
+                - internal/cli/usage.go
+                - internal/cli/usage_test.go
+                - internal/cli/usage_worktree_test.go
+              observed_at: 2026-12-03T19:37:03.267387Z
+            - path: internal/e2e
+              kind: git_tree
+              value: git:5f1f9ce17e86cbaf7651c009ccb744a55305c576
+              inventory:
+                - internal/e2e/completion_test.go
+                - internal/e2e/concurrency_test.go
+                - internal/e2e/order_arc_test.go
+                - internal/e2e/smoke_test.go
+              observed_at: 2026-12-03T19:37:03.267387Z
+        by: jc
     - path: as-is/git-and-execution.md
       describes:
         - internal/vcs
@@ -146,6 +925,85 @@ docs:
           value: git:c0cf21c0d45c429d1526afaf5f18a427ce8ac75b
           path: docs/roadmap.md
           observed_at: 2026-11-14T23:09:10.337102Z
+      confirmed:
+        commit:
+            kind: git_commit
+            value: git:791ac64
+            observed_at: 2026-12-03T19:37:10.788626Z
+        surfaces:
+            - path: internal/vcs
+              kind: git_tree
+              value: git:87df0d6fe614d98d4637d4f899efc45e9b2672c4
+              inventory:
+                - internal/vcs/baseline_source.go
+                - internal/vcs/baseline_source_test.go
+                - internal/vcs/blobhash_test.go
+                - internal/vcs/code_identity.go
+                - internal/vcs/code_identity_test.go
+                - internal/vcs/commit_messages.go
+                - internal/vcs/commit_messages_test.go
+                - internal/vcs/commit_reads.go
+                - internal/vcs/commit_reads_test.go
+                - internal/vcs/first_parent_reachability_test.go
+                - internal/vcs/git.go
+                - internal/vcs/git_test.go
+                - internal/vcs/head_snapshot.go
+                - internal/vcs/head_snapshot_test.go
+                - internal/vcs/historical.go
+                - internal/vcs/historical_limits_test.go
+                - internal/vcs/historical_test.go
+                - internal/vcs/immutable_observation_test.go
+                - internal/vcs/index_reads.go
+                - internal/vcs/index_reads_test.go
+                - internal/vcs/migration.go
+                - internal/vcs/project_coordinates_test.go
+                - internal/vcs/project_worktrees.go
+                - internal/vcs/project_worktrees_test.go
+                - internal/vcs/routing.go
+                - internal/vcs/routing_test.go
+                - internal/vcs/worktree_fingerprint.go
+                - internal/vcs/worktree_fingerprint_test.go
+                - internal/vcs/worktree_surface.go
+                - internal/vcs/worktree_surface_case_test.go
+                - internal/vcs/worktree_surface_test.go
+              observed_at: 2026-12-03T19:37:10.788626Z
+            - path: internal/execution
+              kind: git_tree
+              value: git:cda2dd45f3bced2e2a5453a5d6a22676c7a1cbbe
+              inventory:
+                - internal/execution/concurrent.go
+                - internal/execution/concurrent_internal_test.go
+                - internal/execution/concurrent_test.go
+                - internal/execution/execution_test.go
+                - internal/execution/fork.go
+                - internal/execution/fork_test.go
+                - internal/execution/git.go
+                - internal/execution/git_test.go
+                - internal/execution/gitlinks.go
+                - internal/execution/index.go
+                - internal/execution/index_internal_test.go
+                - internal/execution/integration_events_test.go
+                - internal/execution/observation_test.go
+                - internal/execution/ownership_test.go
+                - internal/execution/segments.go
+                - internal/execution/segments_test.go
+                - internal/execution/snapshot.go
+                - internal/execution/source.go
+                - internal/execution/source_security_test.go
+                - internal/execution/treecache.go
+                - internal/execution/treecache_test.go
+              observed_at: 2026-12-03T19:37:10.788626Z
+            - path: internal/testgit
+              kind: git_tree
+              value: git:b36dce0f46026a8044790b89dbd4b6faf14ade52
+              inventory:
+                - internal/testgit/spawn_guard_test.go
+                - internal/testgit/template.go
+                - internal/testgit/template_test.go
+                - internal/testgit/testgit.go
+                - internal/testgit/testgit_test.go
+              observed_at: 2026-12-03T19:37:10.788626Z
+        by: jc
     - path: as-is/usage-capture.md
       describes:
         - internal/usage
