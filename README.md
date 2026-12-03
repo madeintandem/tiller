@@ -57,7 +57,7 @@ git add -A && git commit -m "Add Tiller"
 ```
 
 `join` adds a clearly marked block to your `AGENTS.md` and `CLAUDE.md` and
-leaves the rest of each file alone. It also installs eleven gitignored skill
+leaves the rest of each file alone. It also installs twelve gitignored skill
 shims for Claude Code beside any skills you already have. Then ask your agent:
 
 > Run `tiller guide` and follow what it says.

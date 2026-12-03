@@ -1,0 +1,13 @@
+id: EV-2vztyo
+type: claim.task
+at: 2026-12-03T20:54:10.253015Z
+contributor: jc
+command: claim task T-j7lujo
+targets:
+    - T-j7lujo
+before:
+    owner: ""
+after:
+    owner: jc
+files:
+    - path: .tiller/epics/walkthrough/features/skill/tasks/reference-docs/task.yml

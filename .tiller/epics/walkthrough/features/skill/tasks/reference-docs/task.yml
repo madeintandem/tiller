@@ -1,9 +1,10 @@
 id: T-j7lujo
 key: walkthrough/skill/reference-docs
 title: Document the walkthrough skill and correct the skill counts
-status: ready
+status: in_review
 blocked: false
-started: false
+started: true
+owner: jc
 proposed_by: jc
 depends_on:
     - T-f5cdg2
@@ -18,3 +19,57 @@ accepted_against:
         kind: git_commit
         value: git:0fcde42
         observed_at: 2026-12-03T20:25:07.510074Z
+branch: tiller/walkthrough/skill/reference-docs
+started_grain: epic
+review_ref:
+    branch: tiller/walkthrough/skill/reference-docs
+    head:
+        kind: git_commit
+        value: git:6e534c7
+        observed_at: 2026-12-03T21:02:04.71103Z
+gates:
+    build:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:56:09.429325Z
+        against:
+            kind: git_commit
+            value: git:0fcdc13
+            observed_at: 2026-12-03T20:56:09.195406Z
+        code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+        config: sha256:18320c22f2caf93ef8889a10bef882a38b42ed91315ccd9812f0f36b70cd0293
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/build-0fcdc13-out-7667e0c0b29b6ae418b58ff64e7457afeaca2a3700e6f2b523bc7980446fd6f6.txt
+    lint:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:56:09.429325Z
+        against:
+            kind: git_commit
+            value: git:0fcdc13
+            observed_at: 2026-12-03T20:56:09.195406Z
+        code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+        config: sha256:3e2200b186b8956fc97ea2649af0d75769e37e0a9be48ccbe6e28938a4fa9120
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/lint-0fcdc13-out-685d158f951e3eb11749d2e519a64eba4f57dcc93cd562eaee2cc9457f72846e.txt
+    tests:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:56:09.429325Z
+        against:
+            kind: git_commit
+            value: git:0fcdc13
+            observed_at: 2026-12-03T20:56:09.195406Z
+        code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+        config: sha256:6031ffcd18b874f5607c7dcacb78599ef98ded9055b2ccf545771b8b5135c512
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/tests-0fcdc13-out-a7a76e4c59ba977cb2fcdb8f4d80a9572813e3db1c410346111b631ebc0fdac2.txt
