@@ -1,0 +1,13 @@
+id: EV-tlar3e
+type: check.feature
+at: 2026-12-03T21:05:12.977725Z
+contributor: jc
+command: check feature F-dgfk95
+targets:
+    - F-dgfk95
+before:
+    status: active
+after:
+    status: active
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/feature.yml

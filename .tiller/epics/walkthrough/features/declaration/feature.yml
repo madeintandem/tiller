@@ -37,3 +37,98 @@ accepted_against:
         kind: git_commit
         value: git:0fcde42
         observed_at: 2026-12-03T20:24:59.440733Z
+gates:
+    build:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T21:02:05.470659Z
+        against:
+            kind: git_commit
+            value: git:fbdf386
+            observed_at: 2026-12-03T21:02:05.37074Z
+        code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+        config: sha256:18320c22f2caf93ef8889a10bef882a38b42ed91315ccd9812f0f36b70cd0293
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/build-fbdf386-out-7667e0c0b29b6ae418b58ff64e7457afeaca2a3700e6f2b523bc7980446fd6f6.txt
+    evals:
+        required: true
+        kind: command
+        status: pending
+        run_by: jc
+        run_at: 2026-12-03T21:02:05.470659Z
+        against:
+            kind: git_commit
+            value: git:fbdf386
+            observed_at: 2026-12-03T21:02:05.37074Z
+        code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+        criteria:
+            C1:
+                status: pass
+                code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+                config: sha256:c6f59123497b4638e8b624a3433c4a9dd15ffce788d36f4424103675379a2210
+                evidence:
+                    - kind: command_output
+                      ref: artifacts/tiller/gates/eval-C1-fbdf386-out-daad9d436ac3652245d2e6710b8aaf4fceaee05f2e58cd84f6cb27255e7f88a1.txt
+            C2:
+                status: pass
+                code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+                config: sha256:e8bd37f533ecf39041e3191ef8118a0e57a488a37e65a5972cd7e4caa73d579e
+                evidence:
+                    - kind: command_output
+                      ref: artifacts/tiller/gates/eval-C2-fbdf386-out-b56db0d94547e123d9360d0cb0ca64dafe1031ebbc6953901a6a1861152b7f85.txt
+            C3:
+                status: pass
+                code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+                config: sha256:cd3990ff4d6a53e4dbe700296868a4ce8550b92ebd8d0c73dec60118b30e334d
+                evidence:
+                    - kind: command_output
+                      ref: artifacts/tiller/gates/eval-C3-fbdf386-out-99f610effebd75ce2f623a5c481c4dc89f44a76da5cb054e165422e138bf440f.txt
+            C4:
+                status: pass
+                code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+                config: sha256:8234d756fe4a9727eb7c8645b63621742f03ee2c026896a9267112300c1e45e5
+                evidence:
+                    - kind: command_output
+                      ref: artifacts/tiller/gates/eval-C4-fbdf386-out-46c93557e59d8b9af55ff7e89ac89531ebb0c132a08a6b154a35b0ac65138125.txt
+            C5:
+                status: pass
+                code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+                config: sha256:0ae56b88afabb78330a6f11c01a007242f9b9e4555560a17585b28deeb90c085
+                evidence:
+                    - kind: command_output
+                      ref: artifacts/tiller/gates/eval-C5-fbdf386-out-79198f2db2a35f767b4b4c5c53c914b4f5f162bb2c4ca9e7ae3966acfeb29712.txt
+            C6:
+                status: pending
+    lint:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T21:02:05.470659Z
+        against:
+            kind: git_commit
+            value: git:fbdf386
+            observed_at: 2026-12-03T21:02:05.37074Z
+        code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+        config: sha256:3e2200b186b8956fc97ea2649af0d75769e37e0a9be48ccbe6e28938a4fa9120
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/lint-fbdf386-out-685d158f951e3eb11749d2e519a64eba4f57dcc93cd562eaee2cc9457f72846e.txt
+    tests:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T21:02:05.470659Z
+        against:
+            kind: git_commit
+            value: git:fbdf386
+            observed_at: 2026-12-03T21:02:05.37074Z
+        code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+        config: sha256:6031ffcd18b874f5607c7dcacb78599ef98ded9055b2ccf545771b8b5135c512
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/tests-fbdf386-out-4ec1b3571e815b58a68cd1a1dc2e95a8d16cbfb9639cabb5b5984e3c79591583.txt
