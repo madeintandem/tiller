@@ -58,7 +58,7 @@ gates:
         kind: command
         status: pending
         run_by: jc
-        run_at: 2026-12-03T21:02:05.470659Z
+        run_at: 2026-12-03T21:05:25.30291Z
         against:
             kind: git_commit
             value: git:fbdf386
@@ -101,7 +101,10 @@ gates:
                     - kind: command_output
                       ref: artifacts/tiller/gates/eval-C5-fbdf386-out-79198f2db2a35f767b4b4c5c53c914b4f5f162bb2c4ca9e7ae3966acfeb29712.txt
             C6:
-                status: pending
+                status: needs_attestation
+                evidence:
+                    - kind: rubric_output
+                      ref: artifacts/tiller/evals/F-dgfk95-C6-out-2f99aedac1ab0e5618818676e7f09701e9a7e1f07b3077c01952eb5d58a84a2f.json
     lint:
         required: true
         kind: command
