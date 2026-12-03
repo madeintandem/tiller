@@ -1,9 +1,10 @@
 id: T-zgs8sg
 key: walkthrough/skill/orientation-entry
 title: Name the walkthrough skill in orientation at generation 65
-status: ready
+status: in_review
 blocked: false
-started: false
+started: true
+owner: jc
 proposed_by: jc
 depends_on:
     - T-f5cdg2
@@ -17,3 +18,57 @@ accepted_against:
         kind: git_commit
         value: git:0fcde42
         observed_at: 2026-12-03T20:25:07.497101Z
+branch: tiller/walkthrough/skill/orientation-entry
+started_grain: epic
+review_ref:
+    branch: tiller/walkthrough/skill/orientation-entry
+    head:
+        kind: git_commit
+        value: git:f4d79d2
+        observed_at: 2026-12-03T20:54:09.671187Z
+gates:
+    build:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:50:40.031003Z
+        against:
+            kind: git_commit
+            value: git:402343c
+            observed_at: 2026-12-03T20:50:39.931081Z
+        code: sha256:01e6c008c044b62185f76d553ddb2eb56ce332ab11960f6e2f9186ae22184f8a
+        config: sha256:18320c22f2caf93ef8889a10bef882a38b42ed91315ccd9812f0f36b70cd0293
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/build-402343c-out-7667e0c0b29b6ae418b58ff64e7457afeaca2a3700e6f2b523bc7980446fd6f6.txt
+    lint:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:50:40.031003Z
+        against:
+            kind: git_commit
+            value: git:402343c
+            observed_at: 2026-12-03T20:50:39.931081Z
+        code: sha256:01e6c008c044b62185f76d553ddb2eb56ce332ab11960f6e2f9186ae22184f8a
+        config: sha256:3e2200b186b8956fc97ea2649af0d75769e37e0a9be48ccbe6e28938a4fa9120
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/lint-402343c-out-685d158f951e3eb11749d2e519a64eba4f57dcc93cd562eaee2cc9457f72846e.txt
+    tests:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:50:40.031003Z
+        against:
+            kind: git_commit
+            value: git:402343c
+            observed_at: 2026-12-03T20:50:39.931081Z
+        code: sha256:01e6c008c044b62185f76d553ddb2eb56ce332ab11960f6e2f9186ae22184f8a
+        config: sha256:6031ffcd18b874f5607c7dcacb78599ef98ded9055b2ccf545771b8b5135c512
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/tests-402343c-out-6e5d1c01ece53e210cdd5db6931f242a911cd70f8d06b22ba99e8df78c6d7d65.txt
