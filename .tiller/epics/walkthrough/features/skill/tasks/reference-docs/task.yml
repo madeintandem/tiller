@@ -1,0 +1,10 @@
+id: T-j7lujo
+key: walkthrough/skill/reference-docs
+title: Document the walkthrough skill and correct the skill counts
+status: proposed
+blocked: false
+started: false
+proposed_by: jc
+depends_on:
+    - T-f5cdg2
+    - T-zgs8sg

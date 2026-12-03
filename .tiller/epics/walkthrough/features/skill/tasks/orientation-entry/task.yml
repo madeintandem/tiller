@@ -1,0 +1,9 @@
+id: T-zgs8sg
+key: walkthrough/skill/orientation-entry
+title: Name the walkthrough skill in orientation at generation 65
+status: proposed
+blocked: false
+started: false
+proposed_by: jc
+depends_on:
+    - T-f5cdg2

@@ -1,7 +1,7 @@
 id: F-zonir2
 key: walkthrough/skill
 title: The walkthrough skill
-status: draft
+status: specced
 blocked: false
 source: '.tiller/design/2026-11-30-walkthrough-design.md#L13-L19, #L21-L57, #L61-L87, #L111'
 change_type: modify
@@ -11,5 +11,18 @@ surface:
         - internal/gen/orientation.go
         - internal/gen/orientation_test.go
         - docs/spec/skill-set.md
+        - internal/skills/skills.go
+        - docs/spec/distribution.md
+        - docs/spec/cli-surface.md
+        - docs/tiller-commands.md
+        - README.md
+        - site/src/content/docs/skills.md
+        - site/src/content/docs/quickstart.md
+        - site/src/content/docs/source-quickstart.md
+        - site/src/pages/index.astro
 depends_on:
     - F-dgfk95
+order:
+    - T-f5cdg2
+    - T-zgs8sg
+    - T-j7lujo
