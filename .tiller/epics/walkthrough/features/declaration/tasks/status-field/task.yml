@@ -1,9 +1,19 @@
 id: T-zgncha
 key: walkthrough/declaration/status-field
 title: Report the walkthrough declaration in status
-status: proposed
+status: ready
 blocked: false
 started: false
 proposed_by: jc
 depends_on:
     - T-7k4vsp
+accepted_against:
+    spec:
+        kind: git_blob
+        value: git:3bc264415bd0ef27aa6e4bde4eb5d3d384466ce3
+        path: .tiller/epics/walkthrough/features/declaration/tasks/status-field/task.md
+        observed_at: 2026-12-03T20:24:59.473654Z
+    commit:
+        kind: git_commit
+        value: git:0fcde42
+        observed_at: 2026-12-03T20:24:59.486299Z

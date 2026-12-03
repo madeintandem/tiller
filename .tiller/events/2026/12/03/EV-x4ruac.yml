@@ -1,0 +1,13 @@
+id: EV-x4ruac
+type: approve.feature
+at: 2026-12-03T20:25:07.467267Z
+contributor: jc
+command: approve feature F-zonir2
+targets:
+    - F-zonir2
+before:
+    status: specced
+after:
+    status: ready
+files:
+    - path: .tiller/epics/walkthrough/features/skill/feature.yml

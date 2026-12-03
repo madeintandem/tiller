@@ -1,7 +1,17 @@
 id: T-f5cdg2
 key: walkthrough/skill/skill-text
 title: Write the walkthrough skill and add it to the catalog
-status: proposed
+status: ready
 blocked: false
 started: false
 proposed_by: jc
+accepted_against:
+    spec:
+        kind: git_blob
+        value: git:7ae4a59b0a4f9cbb175133130379748e389182d0
+        path: .tiller/epics/walkthrough/features/skill/tasks/skill-text/task.md
+        observed_at: 2026-12-03T20:25:07.468023Z
+    commit:
+        kind: git_commit
+        value: git:0fcde42
+        observed_at: 2026-12-03T20:25:07.48359Z

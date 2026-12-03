@@ -1,7 +1,17 @@
 id: T-7k4vsp
 key: walkthrough/declaration/manifest-block
 title: Parse and validate the walkthrough manifest block
-status: proposed
+status: ready
 blocked: false
 started: false
 proposed_by: jc
+accepted_against:
+    spec:
+        kind: git_blob
+        value: git:a7946d727db78138b9c71e7d2241fb45e744894d
+        path: .tiller/epics/walkthrough/features/declaration/tasks/manifest-block/task.md
+        observed_at: 2026-12-03T20:24:59.441618Z
+    commit:
+        kind: git_commit
+        value: git:0fcde42
+        observed_at: 2026-12-03T20:24:59.45836Z

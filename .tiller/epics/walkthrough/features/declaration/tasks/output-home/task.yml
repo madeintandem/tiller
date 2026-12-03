@@ -1,7 +1,17 @@
 id: T-fxr88r
 key: walkthrough/declaration/output-home
 title: Give walkthrough output an ignored, unserved home
-status: proposed
+status: ready
 blocked: false
 started: false
 proposed_by: jc
+accepted_against:
+    spec:
+        kind: git_blob
+        value: git:9c25393c66bfbbca4149fbc4582edcf715dc18b5
+        path: .tiller/epics/walkthrough/features/declaration/tasks/output-home/task.md
+        observed_at: 2026-12-03T20:24:59.45911Z
+    commit:
+        kind: git_commit
+        value: git:0fcde42
+        observed_at: 2026-12-03T20:24:59.473436Z

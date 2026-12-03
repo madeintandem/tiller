@@ -1,0 +1,13 @@
+id: EV-p209tl
+type: approve.feature
+at: 2026-12-03T20:24:59.441134Z
+contributor: jc
+command: approve feature F-dgfk95
+targets:
+    - F-dgfk95
+before:
+    status: specced
+after:
+    status: ready
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/feature.yml

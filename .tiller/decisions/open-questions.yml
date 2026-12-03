@@ -173,5 +173,10 @@ questions:
       owner: jc
       blocks:
         - F-zonir2
-      status: open
+      status: answered
+      answer: Yes, the walkthrough skill should cover both web and native/mobile apps
+      answer_revision:
+        kind: git_commit
+        value: git:0fcde42
+        observed_at: 2026-12-03T20:24:49.554365Z
       source: '.tiller/design/2026-11-30-walkthrough-design.md#L81, #L107'

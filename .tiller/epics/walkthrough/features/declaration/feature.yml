@@ -1,7 +1,7 @@
 id: F-dgfk95
 key: walkthrough/declaration
 title: Declare a walkthrough harness in the manifest
-status: specced
+status: ready
 blocked: false
 source: '.tiller/design/2026-11-30-walkthrough-design.md#L71, #L83, #L85, #L89-L99, #L112-L113'
 change_type: modify
@@ -21,3 +21,18 @@ order:
     - T-7k4vsp
     - T-zgncha
     - T-fxr88r
+accepted_against:
+    spec:
+        kind: git_blob
+        value: git:d5f7a325840ab85fef7eb0948ec4db8b657ac0ba
+        path: .tiller/epics/walkthrough/features/declaration/feature.md
+        observed_at: 2026-12-03T20:24:59.400793Z
+    eval:
+        kind: git_blob
+        value: git:89e3ebc93183d6fa36cb27f8e01ae206bda5a510
+        path: .tiller/epics/walkthrough/features/declaration/feature.eval.md
+        observed_at: 2026-12-03T20:24:59.400793Z
+    commit:
+        kind: git_commit
+        value: git:0fcde42
+        observed_at: 2026-12-03T20:24:59.440733Z
