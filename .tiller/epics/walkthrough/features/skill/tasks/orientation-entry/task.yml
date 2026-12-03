@@ -1,7 +1,7 @@
 id: T-zgs8sg
 key: walkthrough/skill/orientation-entry
 title: Name the walkthrough skill in orientation at generation 65
-status: check
+status: in_review
 blocked: false
 started: true
 owner: jc
@@ -20,6 +20,12 @@ accepted_against:
         observed_at: 2026-12-03T20:25:07.497101Z
 branch: tiller/walkthrough/skill/orientation-entry
 started_grain: epic
+review_ref:
+    branch: tiller/walkthrough/skill/orientation-entry
+    head:
+        kind: git_commit
+        value: git:f4d79d2
+        observed_at: 2026-12-03T20:54:09.671187Z
 gates:
     build:
         required: true
