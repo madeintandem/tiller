@@ -1,0 +1,13 @@
+id: EV-aqnvwm
+type: check.task
+at: 2026-12-03T20:36:07.657349Z
+contributor: jc
+command: check task T-zgncha
+targets:
+    - T-zgncha
+before:
+    status: in_progress
+after:
+    status: check
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/status-field/task.yml
