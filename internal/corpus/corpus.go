@@ -32,6 +32,12 @@ func Retired(coordinate string) bool {
 	return coordinate == ".tiller/board.md" || strings.HasPrefix(coordinate, ".tiller/board.md/")
 }
 
+// isWalkthroughOutput reports whether coordinate names the local generated
+// walkthrough output directory (.tiller/walkthroughs) or any path beneath it.
+func isWalkthroughOutput(coordinate string) bool {
+	return coordinate == ".tiller/walkthroughs" || strings.HasPrefix(coordinate, ".tiller/walkthroughs/")
+}
+
 // Servable is the single destination admission policy for one repository
 // Markdown coordinate: whether the console may serve it at all, and so whether
 // any read surface may advertise it as a readable file. The .tiller/ corpus
@@ -43,6 +49,9 @@ func Retired(coordinate string) bool {
 // The answer is lexical, so a refused coordinate is refused whether or not a
 // file exists there. Walk applies the same rule while descending the corpus.
 func Servable(coordinate string) bool {
+	if isWalkthroughOutput(coordinate) {
+		return false
+	}
 	rest := strings.TrimPrefix(coordinate, ".tiller/")
 	for _, segment := range strings.Split(rest, "/") {
 		if strings.HasPrefix(segment, ".") {
@@ -126,6 +135,14 @@ func WalkLimited(ctx context.Context, root string, maxBytes int64, visit func(Do
 		// them (docs/spec/artifact-schema.md, Agent usage).
 		if p == "usage" && entry.IsDir() {
 			return fs.SkipDir
+		}
+		// Walkthrough output is local, transient, and may hold throwaway
+		// credentials, so the corpus walk never enters or validates it.
+		if isWalkthroughOutput(coordinate) {
+			if entry.IsDir() {
+				return fs.SkipDir
+			}
+			return nil
 		}
 		// Dot entries are local and gitignored (.cache), never corpus; the
 		// console refuses to serve them, so search must not quote them either.
