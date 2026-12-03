@@ -1,7 +1,7 @@
 id: T-zgncha
 key: walkthrough/declaration/status-field
 title: Report the walkthrough declaration in status
-status: check
+status: in_review
 blocked: false
 started: true
 owner: jc
@@ -20,6 +20,12 @@ accepted_against:
         observed_at: 2026-12-03T20:24:59.486299Z
 branch: tiller/walkthrough/declaration/status-field
 started_grain: epic
+review_ref:
+    branch: tiller/walkthrough/declaration/status-field
+    head:
+        kind: git_commit
+        value: git:f1449c2
+        observed_at: 2026-12-03T20:36:26.516339Z
 gates:
     build:
         required: true
