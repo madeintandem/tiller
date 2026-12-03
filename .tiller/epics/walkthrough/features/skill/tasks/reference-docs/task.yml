@@ -1,7 +1,7 @@
 id: T-j7lujo
 key: walkthrough/skill/reference-docs
 title: Document the walkthrough skill and correct the skill counts
-status: check
+status: in_review
 blocked: false
 started: true
 owner: jc
@@ -21,6 +21,12 @@ accepted_against:
         observed_at: 2026-12-03T20:25:07.510074Z
 branch: tiller/walkthrough/skill/reference-docs
 started_grain: epic
+review_ref:
+    branch: tiller/walkthrough/skill/reference-docs
+    head:
+        kind: git_commit
+        value: git:6e534c7
+        observed_at: 2026-12-03T21:02:04.71103Z
 gates:
     build:
         required: true
