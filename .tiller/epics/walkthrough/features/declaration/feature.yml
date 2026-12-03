@@ -1,0 +1,14 @@
+id: F-dgfk95
+key: walkthrough/declaration
+title: Declare a walkthrough harness in the manifest
+status: draft
+blocked: false
+source: '.tiller/design/2026-11-30-walkthrough-design.md#L71, #L83, #L85, #L89-L99, #L112-L113'
+change_type: modify
+surface:
+    paths:
+        - internal/store/manifest.go
+        - internal/cli/status.go
+        - internal/cli/gitignore.go
+        - docs/spec/artifact-schema.md
+        - docs/spec/cli-surface.md

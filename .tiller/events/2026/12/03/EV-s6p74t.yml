@@ -1,0 +1,16 @@
+id: EV-s6p74t
+type: add.epic
+at: 2026-12-03T19:38:01.136536Z
+contributor: jc
+command: amend A-lq5nvp --add-epic
+targets:
+    - E-jh5ldi
+    - A-lq5nvp
+after:
+    amendment: A-lq5nvp
+    key: walkthrough
+    operation_index: 0
+    status: draft
+files:
+    - path: .tiller/epics/walkthrough/epic.md
+    - path: .tiller/epics/walkthrough/epic.yml

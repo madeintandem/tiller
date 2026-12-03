@@ -1,0 +1,13 @@
+id: EV-3ir8rc
+type: amendment_staged
+at: 2026-12-03T19:38:01.136564Z
+contributor: jc
+command: amend A-lq5nvp --add-epic
+targets:
+    - A-lq5nvp
+after:
+    index: 0
+    key: walkthrough
+    op: add-epic
+files:
+    - path: .tiller/amendments/A-lq5nvp-2026-11-30-walkthrough-design.yml
