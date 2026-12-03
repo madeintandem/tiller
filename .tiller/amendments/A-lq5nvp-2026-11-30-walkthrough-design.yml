@@ -1,7 +1,7 @@
 id: A-lq5nvp
 key: 2026-11-30-walkthrough-design
 title: 'Walkthrough: on-demand manual smoke-test skill'
-status: proposed
+status: approved
 triggered_by:
     - .tiller/design/2026-11-30-walkthrough-design.md
 base_revision: git:da8f4b4
