@@ -904,6 +904,8 @@ The read commands are `tiller show <noun> <node>` for one node in full, `tiller 
 
 The bare status summary's Git inspection disables optional index writes. Reporting uncommitted `.tiller/` paths must not refresh cached file metadata in the caller's Git index, even when file timestamps have changed without content changes.
 
+When `.tiller/tiller.yml` declares a `walkthrough` block, `tiller status --json` includes a `walkthrough` object carrying `up`, `down`, `environments` (always an array), `shared_store`, `valid`, and `problems` (present when `valid` is `false`, holding the same messages readiness reports). When no block is declared, `walkthrough` is omitted so an undeclared project's JSON stays unchanged. Human-readable `tiller status` prints `Walkthrough: declared` or `Walkthrough: declared but invalid; run tiller check readiness` when declared, and prints nothing when absent.
+
 ### Rendering the tree and dependency order: tree, check readiness
 
 `tiller tree` shows labels and titles, with the title column set by the widest label and titles ellipsized to the terminal width at a TTY or 120 columns when piped. Address labels never truncate. `--files` adds paths beneath each node; vertical continuation bars preserve the spine when ancestors have later siblings.
