@@ -461,6 +461,13 @@ git:
 
 drift:
   checks: [stale_spec, active_basis, answered_question, missing_surface, orphan_eval, stale_design]
+
+# Optional walkthrough harness declaration. Add after reviewing the harness:
+# walkthrough:
+#   up: "bin/walkthrough up"
+#   down: "bin/walkthrough down"
+#   environments: [staging]
+#   shared_store: false
 %s`, store.CurrentSchemaVersion, jsonString(name), key, kind, anchor, code, renderImportedFrom(design), jsonString(integrationBranch), usage)
 }
 
