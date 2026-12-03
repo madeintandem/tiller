@@ -34,6 +34,10 @@ var tillerIgnoreGroups = []ignoreGroup{
 		comment:  "# Tiller skill shims (installed per machine by `tiller join`; not source).",
 		patterns: []string{"/.claude/skills/tiller-*/"},
 	},
+	{
+		comment:  "# Generated walkthrough output (scenarios, stops, throwaway credentials); local and never committed.",
+		patterns: []string{"/.tiller/walkthroughs/"},
+	},
 }
 
 // renderIgnoreGroups renders groups as a fresh .gitignore carries them: each
@@ -96,6 +100,9 @@ func gitignoreCovers(content, pattern string) bool {
 			continue
 		}
 		if have == want {
+			return true
+		}
+		if strings.HasSuffix(want, "/") && have == strings.TrimSuffix(want, "/") {
 			return true
 		}
 		if strings.ContainsAny(have, "*?[") {

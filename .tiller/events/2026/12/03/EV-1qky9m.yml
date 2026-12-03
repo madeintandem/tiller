@@ -1,0 +1,15 @@
+id: EV-1qky9m
+type: amendment_approved
+at: 2026-12-03T20:01:24.341587Z
+contributor: jc
+command: approve amendment A-lq5nvp
+targets:
+    - A-lq5nvp
+before:
+    status: proposed
+after:
+    amendment: A-lq5nvp
+    operations: 4
+    status: approved
+files:
+    - path: .tiller/amendments/A-lq5nvp-2026-11-30-walkthrough-design.yml

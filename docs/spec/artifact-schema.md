@@ -104,6 +104,7 @@ Everything Tiller owns lives under `.tiller/` at the repo root, beside the code 
     order.yml                      # root soft order: recorded epic sequence; created by `tiller order` or an amendment approval that mints an epic
     identity.yml                   # LOCAL, git-ignored: who I am on this checkout (contributor: <id>); written by `tiller join`
     local.yml                      # LOCAL, git-ignored, optional: my own preferences on this checkout; hand-edited, never written by Tiller
+    walkthroughs/                  # LOCAL, git-ignored: generated walkthrough scenarios, results, stops, and stamps; excluded from search and the console
     .cache/                        # GENERATED transaction metadata, git-ignored
       lock                         # exclusive repository mutation lock; present only while held
       journal.yml                  # recoverable operation plan and preimages; present only during or after an unfinished mutation
@@ -234,6 +235,12 @@ usage:                        # optional; capture is off when absent
 
 events:                       # optional; absent means a 7-day delay
   compact_after_days: 7       # whole UTC days before a day of events is compacted (see Event stream)
+
+walkthrough:                  # optional; absent means the project has no walkthroughs
+  up: "bin/walkthrough up"    # required when block is present: provision store, run scenario, start app
+  down: "bin/walkthrough down" # required when block is present: stop app, drop store
+  environments: [staging]     # optional: environments beyond the harness default; production and prod are refused
+  shared_store: false         # optional, default false: human opt-in to tagged records in a shared store
 ```
 
 | Block | Purpose |
@@ -247,6 +254,7 @@ events:                       # optional; absent means a 7-day delay
 | `drift` | The enabled drift checks. Load-bearing: `tiller drift` runs exactly this list, and a check removed from it is named in the report's footer rather than silently skipped, so disabling is deliberate, in-repo, and versioned. Fresh `init` seeds the five work-node markers plus `stale_design`; `shifted_design` is opt-in. Existing manifests are never backfilled. See Drift control hooks. |
 | `usage` | The opt-in agent usage setting. `usage.capture: true` lets `tiller usage` and `tiller sync` read this machine's coding-agent session logs and write `.tiller/usage/`; absent, or any other value, means off, and then neither reads a log. It is a project setting so the team decides together and every checkout behaves the same. `tiller init --capture-usage` writes the block on a fresh scaffold; an existing project adds it by hand. Turning it off again stops capture and removes the Report's Agent use tab; files already in `.tiller/usage/` stay committed but are not shown. Older binaries decode the manifest loosely and ignore the block, so turning it on needs no schema bump or migration. See [Agent usage](#agent-usage-usage). |
 | `events` | The event stream settings. `events.compact_after_days` is how many whole UTC days old a day of events must be before compaction folds it into a segment; absent means 7, and a set value must be a whole number of days, 1 or more, or readiness reports `invalid_compact_after_days`. It decides only which days are eligible, never what a segment holds, so checkouts with different values stay compatible. See Event stream. |
+| `walkthrough` | Optional declaration of a project's walkthrough harness. When present, `up` and `down` are required non-blank commands, `environments` is an optional list of non-blank environment names that cannot include `production` or `prod` (trimmed, case-insensitive), and `shared_store` is an optional boolean defaulting to `false` that records a human opt-in to tagged records in a shared store. Problems are reported through `tiller check readiness` (`invalid_walkthrough`) and `tiller status --json` rather than refusing loads or lifecycle commands, so a typo in an optional block never stops unrelated work. Older binaries ignore the block during loose YAML decoding, and in-place manifest writers leave unknown blocks alone, so adding `walkthrough` needs no schema migration. |
 | `gates` | Required vs optional. Command-backed (Tiller can run and verify) vs attestation-backed (an external signal sets it; Tiller never runs the reviewer). The canonical required set is `build`, `tests`, and `evals`. `evals` is project-agnostic: the gate declared under that key is always the acceptance contract's derived gate, identified by the key and never by its command, and its seeded `run`, `tiller eval ${node.noun} ${node.id}`, names the equivalent command without `check` ever shelling it. So `tiller init` seeds it active by default at feature grain (`on: [feature]`), wiring each feature's acceptance contract into `check`: the contract gates the feature, while tasks, bugs, chores, and tweaks gate on build and tests. `build` and `tests` are project-specific, so init leaves them as commented templates (at `on: [feature, task]`) the team fills in. Optional attestation-backed gates scoped to PR review can be recorded on a bug, chore, or tweak through its existing `gates` and `attestations` fields. Shelf nodes carry no criteria or eval contract. A required command gate may declare `reuse: false` to opt out of gate reuse (The stored gate block), for a result that depends on something outside the repository, such as an integration suite against a live service; on the `evals` gate it turns reuse off for every criterion. In advisory mode a human merge can still be recorded, but any red required gate is preserved as a policy violation rather than hidden. |
 
 The manifest is human-owned after its first scaffold. A rerun uses its recorded project identity, kind, roots, and adopted anchor rather than reclassifying it from flags. Neither rerun, `join`, nor `migrate` backfills an absent anchor or injects roots. Baseline reasoning states when adoption history is absent or unavailable; it never substitutes a later HEAD as the adoption commit.
@@ -297,6 +305,12 @@ console:
 | `console.open` | Whether `tiller serve` opens the console in a browser once its port is bound. Absent means yes. An explicit `--open` or `--open=false` on the command line beats this value, and this value beats `BROWSER=none` in the environment. See [tiller serve](./cli-surface.md#tiller-serve). |
 
 Keys this binary does not know are tolerated, so an older binary never refuses a newer file. A file that is present but cannot be parsed is a real error the reading command refuses, `local_settings_unreadable`, rather than a silent fall back to defaults that would hide the typo.
+
+---
+
+## Local walkthrough output: `walkthroughs/`
+
+`.tiller/walkthroughs/` holds local, transient generated walkthrough output (scenarios, result files, stops, and commit stamps), one directory per node key. It is gitignored (managed by `tiller join` and `tiller upgrade --project-only` via `/.tiller/walkthroughs/`), never committed, and excluded from `tiller search` and the console so throwaway credentials and generated files never enter the served corpus.
 
 ---
 

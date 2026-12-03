@@ -1,0 +1,13 @@
+id: EV-er11eb
+type: spec.feature
+at: 2026-12-03T20:07:25.586977Z
+contributor: jc
+command: spec feature F-dgfk95
+targets:
+    - F-dgfk95
+before:
+    status: draft
+after:
+    status: specced
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/feature.yml

@@ -1,0 +1,34 @@
+id: A-lq5nvp
+key: 2026-11-30-walkthrough-design
+title: 'Walkthrough: on-demand manual smoke-test skill'
+status: approved
+triggered_by:
+    - .tiller/design/2026-11-30-walkthrough-design.md
+base_revision: git:da8f4b4
+source:
+    path: .tiller/design/2026-11-30-walkthrough-design.md
+    revision: git:0961e756490fb5802d1341772207ce3d383a8fac
+operations:
+    - op: add-epic
+      key: walkthrough
+      title: Walk through built work on throwaway data
+      source: '.tiller/design/2026-11-30-walkthrough-design.md#L5-L19, #L21-L40'
+      node: E-jh5ldi
+    - op: add-feature
+      key: walkthrough/declaration
+      title: Declare a walkthrough harness in the manifest
+      change_type: modify
+      source: '.tiller/design/2026-11-30-walkthrough-design.md#L71, #L83, #L85, #L89-L99, #L112-L113'
+      node: F-dgfk95
+    - op: add-feature
+      key: walkthrough/skill
+      title: The walkthrough skill
+      change_type: modify
+      source: '.tiller/design/2026-11-30-walkthrough-design.md#L13-L19, #L21-L57, #L61-L87, #L111'
+      node: F-zonir2
+    - op: add-question
+      title: 'Walkthrough: mobile and local targets in the first version'
+      statement: Does the first version of the walkthrough skill cover mobile and local application targets, where the data store lives on a simulator or in a local application's data directory, or web applications only? The design names both kinds of store as guaranteed but leaves open what starting the application means for a mobile or local target. The answer changes what the skill's harness contract has to promise.
+      blocks:
+        - F-zonir2
+      source: '.tiller/design/2026-11-30-walkthrough-design.md#L81, #L107'

@@ -1,0 +1,13 @@
+id: EV-b70ht0
+type: approve.task
+at: 2026-12-03T20:25:07.497145Z
+contributor: jc
+command: approve task T-zgs8sg
+targets:
+    - T-zgs8sg
+before:
+    status: proposed
+after:
+    status: ready
+files:
+    - path: .tiller/epics/walkthrough/features/skill/tasks/orientation-entry/task.yml

@@ -1,0 +1,16 @@
+id: EV-fqx9ds
+type: submit.task
+at: 2026-12-03T20:50:04.813513Z
+contributor: jc
+command: submit task T-f5cdg2
+targets:
+    - T-f5cdg2
+before:
+    status: check
+after:
+    review_ref:
+        branch: tiller/walkthrough/skill/skill-text
+        head: git:8898591
+    status: in_review
+files:
+    - path: .tiller/epics/walkthrough/features/skill/tasks/skill-text/task.yml

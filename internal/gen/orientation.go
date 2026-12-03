@@ -53,7 +53,9 @@ import (
 // the authorization rule names a shelf node's review beside an aggregate's.
 // Generation 64 adds the batch: several bugs, chores, or tweaks under one
 // branch and one review, created only on an explicit instruction.
-const orientationSchemaGen = 64
+// Generation 65 adds the walkthrough skill, an explicitly requested walkthrough
+// of built work on throwaway data that records nothing.
+const orientationSchemaGen = 65
 
 // Orientation returns the committed .tiller/orientation.md text. It is a pure
 // function of constants for a generation, so two inits produce byte-identical
@@ -248,6 +250,9 @@ unrequested replan.
   An explicitly requested ` + "`code-review`" + ` review writes only its review
   file under ` + "`.tiller/reviews/`" + `; its disposition records through
   ` + "`tiller`" + ` commands and one commit, and approves nothing.
+  An explicitly requested ` + "`walkthrough`" + ` writes only under
+  ` + "`.tiller/walkthroughs/`" + ` (and at setup, only the project's own harness)
+  and records nothing in Tiller.
 - **Committing state.** Commit the state Tiller writes. Every command records into git-tracked files
   under ` + "`.tiller/`" + `, and Tiller never commits them for you. The commit is part
   of the work: commit the state delta with, or right after, the change it
@@ -406,6 +411,9 @@ unrequested replan.
   action. Do not invent a ` + "`tiller readout design-brief`" + ` command.
   ` + "`code-review`" + ` is not a lifecycle seam either: its reply ends with its
   summary table and review path. Do not invent a ` + "`tiller readout code-review`" + ` command.
+  ` + "`walkthrough`" + ` is not a lifecycle seam either: its reply ends with its
+  stops (or setup diff, or take-down confirmation). Do not invent a
+  ` + "`tiller readout walkthrough`" + ` command.
   ` + "`upgrade`" + ` is not a lifecycle seam either: its reply ends with its phase
   report. Do not invent a ` + "`tiller readout upgrade`" + ` command.
 
@@ -460,6 +468,12 @@ tweak, or a request naming rows of an existing review, goes directly to
 ` + "`tiller guide code-review`" + `, outside the ranked list. It authorizes only
 the read-only review or the named disposition; never approve, claim, or start
 anything. A normal next-work request or completed step does not trigger it.
+
+An explicit request for a walkthrough of one feature, epic, bug, or tweak, to
+set up the walkthrough harness, or to take a walkthrough down goes directly to
+` + "`tiller guide walkthrough`" + `, outside the ranked list. It authorizes only
+that request; never claim, start, specify, approve, or attest anything. A normal
+next-work request or completed step does not trigger it.
 
 An explicit request to upgrade Tiller, migrate this checkout's schema, or refresh
 its generated guidance goes directly to ` + "`tiller guide upgrade`" + `, outside the
@@ -704,7 +718,7 @@ standing queue line is always present: ` + "`queue: N bugs, M chores, K tweaks r
 reports ready, non-carried shelf work, which a human chooses before any claim.
 A ready batch adds its own count to the line, and its members leave the others.
 
-` + "`tiller guide`" + ` serves eleven skills:
+` + "`tiller guide`" + ` serves twelve skills:
 
 - ` + "`orient`" + `: you need the next move. Read state, relay the ranked list above to
   the developer, and end the reply.
@@ -743,6 +757,11 @@ A ready batch adds its own count to the line, and its members leave the others.
   one file under ` + "`.tiller/reviews/`" + ` and reply with a summary table; on a
   later disposition, log the named rows through capture and decompose shapes and
   commit once, leaving every approval to the human.
+- ` + "`walkthrough`" + `: the developer explicitly asks to set up the walkthrough
+  harness, walk through one feature, epic, bug, or tweak on throwaway data, or
+  take a running walkthrough down. Build synthetic records through the project's
+  declared harness, return an ordered list of stops (or setup diff, or take-down
+  confirmation), and record nothing in Tiller.
 - ` + "`upgrade`" + `: the developer explicitly asks to upgrade Tiller, migrate this
   checkout's schema, or refresh its generated guidance. Run the maintenance named,
   report each phase's outcome, and stop for the developer to review and commit the diff.
@@ -803,6 +822,8 @@ Everything Tiller owns is under ` + "`.tiller/`" + ` at the repo root:
   prose: its members' contracts are its contract.
 - ` + "`plans/`" + `, ` + "`decisions/`" + `, and ` + "`events/`" + ` hold optional working plans, decision records
   and open questions, and the append-only event stream.
+- ` + "`walkthroughs/`" + ` holds local, gitignored, generated walkthrough output
+  (scenarios, results, stops, and commit stamps).
 
 For anything live, who holds what and what is where, read ` + "`tiller status`" + ` rather
 than this file.

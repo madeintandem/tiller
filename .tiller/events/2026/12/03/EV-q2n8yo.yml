@@ -1,0 +1,16 @@
+id: EV-q2n8yo
+type: link.surface.feature
+at: 2026-12-03T19:38:01.537985Z
+contributor: jc
+command: link feature F-dgfk95
+targets:
+    - F-dgfk95
+after:
+    surface:
+        - internal/store/manifest.go
+        - internal/cli/status.go
+        - internal/cli/gitignore.go
+        - docs/spec/artifact-schema.md
+        - docs/spec/cli-surface.md
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/feature.yml

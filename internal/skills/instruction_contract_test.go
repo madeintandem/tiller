@@ -1,10 +1,14 @@
 package skills
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
 
+	"github.com/madeintandem/tiller/internal/corpus"
 	"github.com/madeintandem/tiller/internal/gen"
+	"github.com/madeintandem/tiller/internal/store"
+	"github.com/madeintandem/tiller/internal/views"
 	"github.com/stretchr/testify/require"
 )
 
@@ -153,4 +157,63 @@ func TestMendDriftRoutesTerminalProseThroughTheCorrectionTable(t *testing.T) {
 	} {
 		require.Containsf(t, text, kept, "mend-drift keeps %q", kept)
 	}
+}
+
+// TestWalkthroughSkillMatchesTheBinary ties the walkthrough skill text to the
+// status JSON fields and ignored/unserved output home the binary produces.
+func TestWalkthroughSkillMatchesTheBinary(t *testing.T) {
+	text, ok := Lookup("walkthrough")
+	require.True(t, ok)
+
+	validSummary := views.Summary(&store.Tree{
+		Manifest: &store.Manifest{
+			Walkthrough: &store.WalkthroughBlock{
+				Up:           "bin/walkthrough up",
+				Down:         "bin/walkthrough down",
+				Environments: []string{"staging"},
+				SharedStore:  true,
+			},
+		},
+	})
+	validRaw, err := json.Marshal(validSummary)
+	require.NoError(t, err)
+
+	invalidSummary := views.Summary(&store.Tree{
+		Manifest: &store.Manifest{
+			Walkthrough: &store.WalkthroughBlock{
+				Up:           "",
+				Down:         "bin/walkthrough down",
+				Environments: []string{"production"},
+			},
+		},
+	})
+	invalidRaw, err := json.Marshal(invalidSummary)
+	require.NoError(t, err)
+
+	var validObj, invalidObj map[string]any
+	require.NoError(t, json.Unmarshal(validRaw, &validObj))
+	require.NoError(t, json.Unmarshal(invalidRaw, &invalidObj))
+
+	wtValid, ok := validObj["walkthrough"].(map[string]any)
+	require.True(t, ok, "status JSON carries top-level walkthrough object")
+	wtInvalid, ok := invalidObj["walkthrough"].(map[string]any)
+	require.True(t, ok, "invalid status JSON carries top-level walkthrough object")
+
+	for _, key := range []string{"up", "down", "environments", "shared_store", "valid"} {
+		_, hasKey := wtValid[key]
+		require.Truef(t, hasKey, "status JSON walkthrough carries %q", key)
+		require.Containsf(t, text, key, "walkthrough skill names status field %q", key)
+	}
+	_, hasProblems := wtInvalid["problems"]
+	require.True(t, hasProblems, "invalid status JSON walkthrough carries problems")
+	require.Contains(t, text, "problems", "walkthrough skill names problems field")
+	require.Contains(t, text, "walkthrough", "walkthrough skill names walkthrough field")
+
+	// Keep the output home tied to the unserved corpus boundary and the
+	// "/.tiller/walkthroughs/" ignore pattern in internal/cli/gitignore.go
+	// (internal/cli imports internal/skills, so the pattern is pinned here).
+	const outputHome = ".tiller/walkthroughs/"
+	require.Contains(t, text, outputHome)
+	require.False(t, corpus.Servable(strings.TrimSuffix(outputHome, "/")))
+	require.False(t, corpus.Servable(outputHome+"example/stops.md"))
 }

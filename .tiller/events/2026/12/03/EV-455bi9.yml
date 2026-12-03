@@ -1,0 +1,14 @@
+id: EV-455bi9
+type: add.task
+at: 2026-12-03T20:06:01.89493Z
+contributor: jc
+command: add task walkthrough/declaration/manifest-block
+targets:
+    - T-7k4vsp
+after:
+    feature: F-dgfk95
+    key: walkthrough/declaration/manifest-block
+    status: proposed
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/manifest-block/task.md
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/manifest-block/task.yml

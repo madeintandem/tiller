@@ -1,0 +1,17 @@
+id: EV-37wx0h
+type: add.feature
+at: 2026-12-03T19:38:01.229181Z
+contributor: jc
+command: amend A-lq5nvp --add-feature
+targets:
+    - F-dgfk95
+    - A-lq5nvp
+after:
+    amendment: A-lq5nvp
+    epic: E-jh5ldi
+    key: walkthrough/declaration
+    operation_index: 1
+    status: draft
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/feature.md
+    - path: .tiller/epics/walkthrough/features/declaration/feature.yml

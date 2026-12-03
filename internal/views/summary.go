@@ -57,6 +57,22 @@ type ProjectSummary struct {
 	// it in after loading the tree (status.go), the same posture ActiveBasis
 	// and UnpushedReview already take on NodeStatusView.
 	UncommittedState []string `json:"uncommitted_state,omitempty"`
+
+	// Walkthrough carries the declared walkthrough harness from the manifest
+	// when .tiller/tiller.yml declares one, and is omitted when absent so an
+	// undeclared project's JSON stays byte-identical.
+	Walkthrough *WalkthroughInfo `json:"walkthrough,omitempty"`
+}
+
+// WalkthroughInfo is the declared walkthrough harness reported in the project
+// summary JSON so the walkthrough skill can read one object.
+type WalkthroughInfo struct {
+	Up           string   `json:"up"`
+	Down         string   `json:"down"`
+	Environments []string `json:"environments"`
+	SharedStore  bool     `json:"shared_store"`
+	Valid        bool     `json:"valid"`
+	Problems     []string `json:"problems,omitempty"`
 }
 
 // ProjectInfo identifies the project: its name, key, and archetype.
@@ -306,6 +322,21 @@ func Summary(t *store.Tree) ProjectSummary {
 		orderRefs = append(orderRefs, gen.RefByID(t, id))
 	}
 
+	var walkthrough *WalkthroughInfo
+	if w := t.Manifest.Walkthrough; w != nil {
+		envs := make([]string, len(w.Environments))
+		copy(envs, w.Environments)
+		problems := w.Problems()
+		walkthrough = &WalkthroughInfo{
+			Up:           w.Up,
+			Down:         w.Down,
+			Environments: envs,
+			SharedStore:  w.SharedStore,
+			Valid:        len(problems) == 0,
+			Problems:     problems,
+		}
+	}
+
 	return ProjectSummary{
 		Project: ProjectInfo{
 			Name: t.Manifest.Project.Name,
@@ -328,5 +359,6 @@ func Summary(t *store.Tree) ProjectSummary {
 		ActiveEpicRefs: activeEpicRefs,
 		Order:          t.ProjectOrder.Epics,
 		OrderRefs:      orderRefs,
+		Walkthrough:    walkthrough,
 	}
 }

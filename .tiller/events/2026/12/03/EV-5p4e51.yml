@@ -1,0 +1,14 @@
+id: EV-5p4e51
+type: add.task
+at: 2026-12-03T20:06:02.04014Z
+contributor: jc
+command: add task walkthrough/declaration/output-home
+targets:
+    - T-fxr88r
+after:
+    feature: F-dgfk95
+    key: walkthrough/declaration/output-home
+    status: proposed
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/output-home/task.md
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/output-home/task.yml
