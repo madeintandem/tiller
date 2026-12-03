@@ -938,3 +938,19 @@ func TestInitWithoutCaptureUsageWritesNoUsageBlock(t *testing.T) {
 	require.NoError(t, err)
 	require.NotContains(t, string(data), "\nusage:")
 }
+
+func TestInitIncludesCommentedWalkthroughExample(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+
+	_, _, code := execCLI(t, "init", "--name", "P", "--key", "p", "--kind", "greenfield")
+	require.Equal(t, 0, code)
+
+	data, err := os.ReadFile(filepath.Join(dir, ".tiller", "tiller.yml"))
+	require.NoError(t, err)
+	require.Contains(t, string(data), "# walkthrough:\n#   up: \"bin/walkthrough up\"\n#   down: \"bin/walkthrough down\"")
+
+	m, err := store.LoadManifest(dir)
+	require.NoError(t, err)
+	require.Nil(t, m.Walkthrough)
+}

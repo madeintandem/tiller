@@ -59,6 +59,7 @@ const (
 	ReasonOwnershipReviewRequired  = "ownership_review_required"
 	ReasonOwnershipReviewInvalid   = "ownership_review_invalid"
 	ReasonInvalidCompactAfterDays  = "invalid_compact_after_days"
+	ReasonInvalidWalkthrough       = "invalid_walkthrough"
 )
 
 // CurrentSchemaVersion is the on-disk schema_version this binary writes and
@@ -97,17 +98,18 @@ func ValidProjectKind(kind string) bool {
 // Manifest is the root manifest, .tiller/tiller.yml (artifact-schema.md, "The
 // root manifest"). It holds the gates, contributors, inputs, and conventions.
 type Manifest struct {
-	SchemaVersion int            `yaml:"schema_version"`
-	SchemaEpoch   string         `yaml:"schema_epoch"`
-	Project       ProjectBlock   `yaml:"project"`
-	Contributors  []Contributor  `yaml:"contributors"`
-	Inputs        InputsBlock    `yaml:"inputs,omitempty"`
-	Gates         GatesConfig    `yaml:"gates,omitempty"`
-	Git           GitBlock       `yaml:"git,omitempty"`
-	Execution     ExecutionBlock `yaml:"execution,omitempty"`
-	Drift         DriftBlock     `yaml:"drift,omitempty"`
-	Usage         UsageBlock     `yaml:"usage,omitempty"`
-	Events        EventsBlock    `yaml:"events,omitempty"`
+	SchemaVersion int               `yaml:"schema_version"`
+	SchemaEpoch   string            `yaml:"schema_epoch"`
+	Project       ProjectBlock      `yaml:"project"`
+	Contributors  []Contributor     `yaml:"contributors"`
+	Inputs        InputsBlock       `yaml:"inputs,omitempty"`
+	Gates         GatesConfig       `yaml:"gates,omitempty"`
+	Git           GitBlock          `yaml:"git,omitempty"`
+	Execution     ExecutionBlock    `yaml:"execution,omitempty"`
+	Drift         DriftBlock        `yaml:"drift,omitempty"`
+	Usage         UsageBlock        `yaml:"usage,omitempty"`
+	Events        EventsBlock       `yaml:"events,omitempty"`
+	Walkthrough   *WalkthroughBlock `yaml:"walkthrough,omitempty"`
 
 	// root is the repo root the manifest was loaded from. It is not part of the
 	// on-disk shape; LoadManifest sets it, and Validate's filesystem checks
@@ -591,6 +593,13 @@ func (m *Manifest) Gaps() []error {
 	}
 	if err := m.Events.Validate(); err != nil {
 		gaps = append(gaps, err)
+	}
+	for _, msg := range m.Walkthrough.Problems() {
+		gaps = append(gaps, &EnvError{
+			Code:   3,
+			Reason: ReasonInvalidWalkthrough,
+			Msg:    msg,
+		})
 	}
 
 	return gaps

@@ -412,6 +412,8 @@ Registered-prose presence checks stay anchored under `.tiller/design/` and refus
 
 Readiness compares the on-disk `.tiller/orientation.md` stamp with the running binary and names both generations on mismatch. Behind the binary, the remedy is `tiller upgrade --project-only`; ahead of it, `tiller upgrade`. Refresh refuses higher on-disk generations rather than overwriting them. A missing or unrecognized stamp retains the existing readiness carve-out; maintenance can still repair missing artifacts.
 
+When `.tiller/tiller.yml` declares a `walkthrough` block with blank `up` or `down`, a blank environment name, or an environment named `production` or `prod` (trimmed, case-insensitive), readiness reports one `invalid_walkthrough` gap per problem while still allowing the manifest to load.
+
 ## Recording surfaces and dependencies
 
 `tiller link <epic|feature> <node> --surface <path>` unions cleaned paths, relative to the Tiller project root (the project directory in a nested project, not the repository root), into `surface.paths`. Repeat `--surface` for several paths or combine it with `--depends-on`. A surface names existing code, including a greenfield project's own shipped code. `modify` may omit it; `tiller spec feature` requires a non-empty surface for `replace` and `migrate`, regardless of project kind.
@@ -427,6 +429,7 @@ Containment also compares filesystem identities along both ancestor chains. Chan
 | `surface_reference` | 2 | Reference overlap in either direction. The refusal names the request and declared root; choose disjoint writable paths rather than a containing directory. |
 | `invalid_code_root_mode` | 3 | An empty or invalid declared mode. Correct the named entry in `.tiller/tiller.yml` to `surface` or `reference`. This check runs at the writer without requiring readiness first. |
 | `invalid_compact_after_days` | 3 | `events.compact_after_days` is set below 1. Correct it in `.tiller/tiller.yml` to a whole number of days, 1 or more, or remove it for the default of 7. |
+| `invalid_walkthrough` | 3 | A declared `walkthrough` block in `.tiller/tiller.yml` has a blank `up` or `down` command, a blank environment name, or an environment named `production` or `prod`. Fix or remove the block in `.tiller/tiller.yml`. |
 | `surface_unavailable` | 3 | Unexpected metadata inspection or reference-resolution failure, not nonexistence. Inspect the named path and cause, repair access or the reference declaration, and retry. An unresolvable reference root is not treated as writable. |
 
 These checks protect the recorded relationship, not external filesystem writes. Unrelated old surface entries are not revalidated during an addition or retroactively removed. A later deletion remains `missing_surface` drift.

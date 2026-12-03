@@ -26,6 +26,7 @@ order:
     - T-f5cdg2
     - T-zgs8sg
     - T-j7lujo
+branch: tiller/reviews/epics/walkthrough
 accepted_against:
     spec:
         kind: git_blob
