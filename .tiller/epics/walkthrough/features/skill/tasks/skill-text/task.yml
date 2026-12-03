@@ -1,9 +1,10 @@
 id: T-f5cdg2
 key: walkthrough/skill/skill-text
 title: Write the walkthrough skill and add it to the catalog
-status: ready
+status: in_progress
 blocked: false
-started: false
+started: true
+owner: jc
 proposed_by: jc
 accepted_against:
     spec:
@@ -15,3 +16,5 @@ accepted_against:
         kind: git_commit
         value: git:0fcde42
         observed_at: 2026-12-03T20:25:07.48359Z
+branch: tiller/walkthrough/skill/skill-text
+started_grain: epic
