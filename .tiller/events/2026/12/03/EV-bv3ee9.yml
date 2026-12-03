@@ -1,0 +1,17 @@
+id: EV-bv3ee9
+type: start.task
+at: 2026-12-03T20:41:08.628681Z
+contributor: jc
+command: start task T-f5cdg2
+targets:
+    - T-f5cdg2
+before:
+    status: ready
+after:
+    aggregate_branch: tiller/reviews/epics/walkthrough
+    branch: tiller/walkthrough/skill/skill-text
+    started: true
+    status: in_progress
+files:
+    - path: .tiller/epics/walkthrough/features/skill/tasks/skill-text/task.yml
+    - path: .tiller/epics/walkthrough/features/skill/feature.yml

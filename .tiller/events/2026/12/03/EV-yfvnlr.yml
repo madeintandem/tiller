@@ -1,0 +1,13 @@
+id: EV-yfvnlr
+type: claim.task
+at: 2026-12-03T20:41:08.490562Z
+contributor: jc
+command: claim task T-f5cdg2
+targets:
+    - T-f5cdg2
+before:
+    owner: ""
+after:
+    owner: jc
+files:
+    - path: .tiller/epics/walkthrough/features/skill/tasks/skill-text/task.yml

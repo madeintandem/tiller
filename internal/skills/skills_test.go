@@ -26,7 +26,7 @@ var harnessTools = []string{
 // TestNamesAreTheShippedSkills keeps the discoverable catalog in lifecycle order.
 func TestNamesAreTheShippedSkills(t *testing.T) {
 	require.Equal(t, []string{
-		"orient", "derive-baseline", "decompose", "specify", "execute", "capture", "mend-drift", "amend", "design-brief", "code-review", "upgrade",
+		"orient", "derive-baseline", "decompose", "specify", "execute", "capture", "mend-drift", "amend", "design-brief", "code-review", "walkthrough", "upgrade",
 	}, Names())
 	require.False(t, Has("break-down"), "break-down is retired into specify")
 }
@@ -158,7 +158,7 @@ func TestOrientRoutesExplicitMaintenance(t *testing.T) {
 // and decompose carries the rules the retired skill held.
 func TestSkillNamesDropIntake(t *testing.T) {
 	names := Names()
-	require.Len(t, names, 11)
+	require.Len(t, names, 12)
 	require.NotContains(t, names, "intake")
 	require.False(t, Has("intake"))
 	_, ok := Lookup("intake")

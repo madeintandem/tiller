@@ -1,7 +1,7 @@
 id: F-zonir2
 key: walkthrough/skill
 title: The walkthrough skill
-status: ready
+status: active
 blocked: false
 source: '.tiller/design/2026-11-30-walkthrough-design.md#L13-L19, #L21-L57, #L61-L87, #L111'
 change_type: modify

@@ -1,9 +1,10 @@
 id: T-f5cdg2
 key: walkthrough/skill/skill-text
 title: Write the walkthrough skill and add it to the catalog
-status: ready
+status: in_review
 blocked: false
-started: false
+started: true
+owner: jc
 proposed_by: jc
 accepted_against:
     spec:
@@ -15,3 +16,57 @@ accepted_against:
         kind: git_commit
         value: git:0fcde42
         observed_at: 2026-12-03T20:25:07.48359Z
+branch: tiller/walkthrough/skill/skill-text
+started_grain: epic
+review_ref:
+    branch: tiller/walkthrough/skill/skill-text
+    head:
+        kind: git_commit
+        value: git:8898591
+        observed_at: 2026-12-03T20:50:04.813295Z
+gates:
+    build:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:43:50.412441Z
+        against:
+            kind: git_commit
+            value: git:a1260e0
+            observed_at: 2026-12-03T20:43:50.196523Z
+        code: sha256:b081d38398792487a9a99c358f79945fdcd49cea5647e01f02fef41397a5891e
+        config: sha256:18320c22f2caf93ef8889a10bef882a38b42ed91315ccd9812f0f36b70cd0293
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/build-a1260e0-out-7667e0c0b29b6ae418b58ff64e7457afeaca2a3700e6f2b523bc7980446fd6f6.txt
+    lint:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:43:50.412441Z
+        against:
+            kind: git_commit
+            value: git:a1260e0
+            observed_at: 2026-12-03T20:43:50.196523Z
+        code: sha256:b081d38398792487a9a99c358f79945fdcd49cea5647e01f02fef41397a5891e
+        config: sha256:3e2200b186b8956fc97ea2649af0d75769e37e0a9be48ccbe6e28938a4fa9120
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/lint-a1260e0-out-685d158f951e3eb11749d2e519a64eba4f57dcc93cd562eaee2cc9457f72846e.txt
+    tests:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:43:50.412441Z
+        against:
+            kind: git_commit
+            value: git:a1260e0
+            observed_at: 2026-12-03T20:43:50.196523Z
+        code: sha256:b081d38398792487a9a99c358f79945fdcd49cea5647e01f02fef41397a5891e
+        config: sha256:6031ffcd18b874f5607c7dcacb78599ef98ded9055b2ccf545771b8b5135c512
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/tests-a1260e0-out-0c3ae2f17046a30908a94546dc6f814b11e6eca683f8beb8163ab2b609434f6b.txt
