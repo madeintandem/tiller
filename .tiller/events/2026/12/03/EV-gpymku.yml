@@ -1,0 +1,15 @@
+id: EV-gpymku
+type: start.task
+at: 2026-12-03T20:36:35.010878Z
+contributor: jc
+command: start task T-fxr88r
+targets:
+    - T-fxr88r
+before:
+    status: ready
+after:
+    branch: tiller/walkthrough/declaration/output-home
+    started: true
+    status: in_progress
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/output-home/task.yml
