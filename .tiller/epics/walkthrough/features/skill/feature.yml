@@ -42,3 +42,101 @@ accepted_against:
         kind: git_commit
         value: git:0fcde42
         observed_at: 2026-12-03T20:25:07.466541Z
+gates:
+    build:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:56:09.429325Z
+        against:
+            kind: git_commit
+            value: git:0fcdc13
+            observed_at: 2026-12-03T20:56:09.195406Z
+        code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+        config: sha256:18320c22f2caf93ef8889a10bef882a38b42ed91315ccd9812f0f36b70cd0293
+        reused_at: 2026-12-03T21:05:25.53818Z
+        reused_from: T-j7lujo
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/build-0fcdc13-out-7667e0c0b29b6ae418b58ff64e7457afeaca2a3700e6f2b523bc7980446fd6f6.txt
+    evals:
+        required: true
+        kind: command
+        status: pending
+        run_by: jc
+        run_at: 2026-12-03T21:05:25.53818Z
+        against:
+            kind: git_commit
+            value: git:3b4d0fd
+            observed_at: 2026-12-03T21:05:25.442959Z
+        code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+        criteria:
+            C1:
+                status: pass
+                code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+                config: sha256:26ac7439776d58be6215828a110204fd337e819872afad7200f65ca6f36fa279
+                evidence:
+                    - kind: command_output
+                      ref: artifacts/tiller/gates/eval-C1-3b4d0fd-out-20f1686558f2c5e1f57731f5fe032c6c638ef65e18cfee15b2b1e3ec6f560244.txt
+            C2:
+                status: pass
+                code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+                config: sha256:796ed6578af21d955890000bd8ab1c53425bd522cfc986b51c4306232edcca33
+                evidence:
+                    - kind: command_output
+                      ref: artifacts/tiller/gates/eval-C2-3b4d0fd-out-869c03507740f7b6cdd06353f9956f4f8e6e3db41af258e469ef3ff6c232b2d3.txt
+            C3:
+                status: pass
+                code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+                config: sha256:96dc7252c7be09c1fab557f17fb47a2b05eb6eadbd4d354ba888f97847a2410a
+                evidence:
+                    - kind: command_output
+                      ref: artifacts/tiller/gates/eval-C3-3b4d0fd-out-a1b9d220d10bba6be841c690e33af39e04871dd71a0d67bb7826ac4f8cda5935.txt
+            C4:
+                status: pass
+                code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+                config: sha256:93144fb76725b2ac1220d8abe6cd0cad31a60cbc5b6db50d532d652023286869
+                evidence:
+                    - kind: command_output
+                      ref: artifacts/tiller/gates/eval-C4-3b4d0fd-out-90f364d76610c93f76e23189794a048687900190fa4638d33a6d7989a3395f8e.txt
+            C5:
+                status: pending
+            C6:
+                status: needs_attestation
+            C7:
+                status: pending
+    lint:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:56:09.429325Z
+        against:
+            kind: git_commit
+            value: git:0fcdc13
+            observed_at: 2026-12-03T20:56:09.195406Z
+        code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+        config: sha256:3e2200b186b8956fc97ea2649af0d75769e37e0a9be48ccbe6e28938a4fa9120
+        reused_at: 2026-12-03T21:05:25.53818Z
+        reused_from: T-j7lujo
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/lint-0fcdc13-out-685d158f951e3eb11749d2e519a64eba4f57dcc93cd562eaee2cc9457f72846e.txt
+    tests:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:56:09.429325Z
+        against:
+            kind: git_commit
+            value: git:0fcdc13
+            observed_at: 2026-12-03T20:56:09.195406Z
+        code: sha256:48201bcdb9ae7ba0ca946528bd9ede493821c6f263451a629e794da625be0e97
+        config: sha256:6031ffcd18b874f5607c7dcacb78599ef98ded9055b2ccf545771b8b5135c512
+        reused_at: 2026-12-03T21:05:25.53818Z
+        reused_from: T-j7lujo
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/tests-0fcdc13-out-a7a76e4c59ba977cb2fcdb8f4d80a9572813e3db1c410346111b631ebc0fdac2.txt
