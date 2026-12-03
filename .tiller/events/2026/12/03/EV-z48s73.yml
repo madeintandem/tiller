@@ -1,0 +1,16 @@
+id: EV-z48s73
+type: submit.task
+at: 2026-12-03T20:41:08.024894Z
+contributor: jc
+command: submit task T-fxr88r
+targets:
+    - T-fxr88r
+before:
+    status: check
+after:
+    review_ref:
+        branch: tiller/walkthrough/declaration/output-home
+        head: git:388c320
+    status: in_review
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/output-home/task.yml

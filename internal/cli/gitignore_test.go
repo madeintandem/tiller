@@ -1,6 +1,8 @@
 package cli
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -85,4 +87,79 @@ func TestUpsertRecognizesCoveringIgnoreLines(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestWalkthroughIgnoreUpsertAndSeed(t *testing.T) {
+	t.Run("appends walkthrough group preserving existing lines and stays idempotent", func(t *testing.T) {
+		existing := "node_modules/\n*.log\n"
+		once := upsertIgnoreGroups(existing, tillerIgnoreGroups)
+		require.True(t, strings.HasPrefix(once, existing), "existing lines stay untouched")
+		require.Contains(t, once, "/.tiller/walkthroughs/\n")
+		require.Equal(t, once, upsertIgnoreGroups(once, tillerIgnoreGroups), "second upsert changes nothing")
+	})
+
+	t.Run("existing walkthrough ignore entries gain nothing", func(t *testing.T) {
+		base := renderIgnoreGroups(tillerIgnoreGroups[:4])
+		for _, line := range []string{
+			"/.tiller/walkthroughs/\n",
+			".tiller/walkthroughs/\n",
+			".tiller/walkthroughs\n",
+			"/.tiller/walkthroughs\n",
+		} {
+			existing := base + line
+			require.Equal(t, existing, upsertIgnoreGroups(existing, tillerIgnoreGroups), "covered by %q", line)
+		}
+	})
+
+	t.Run("seeded init gitignore omits walkthroughs", func(t *testing.T) {
+		require.NotContains(t, seededGitignore, "walkthroughs")
+	})
+}
+
+func TestWalkthroughIgnoreJoinAndProjectRefresh(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+
+	existing := "dist/\n*.tmp\n"
+	gitignorePath := filepath.Join(dir, ".gitignore")
+	require.NoError(t, os.WriteFile(gitignorePath, []byte(existing), 0o644))
+
+	_, _, code := execCLI(t, "init", "--name", "P", "--key", "p", "--kind", "greenfield")
+	require.Equal(t, 0, code)
+	afterInit, err := os.ReadFile(gitignorePath)
+	require.NoError(t, err)
+	require.Equal(t, existing, string(afterInit), "init leaves an existing .gitignore alone")
+
+	_, _, code = execCLI(t, "add", "contributor", "jc", "--name", "JC Grubbs")
+	require.Equal(t, 0, code)
+	_, _, code = execCLI(t, "join", "--as", "jc")
+	require.Equal(t, 0, code)
+
+	afterJoin, err := os.ReadFile(gitignorePath)
+	require.NoError(t, err)
+	require.True(t, strings.HasPrefix(string(afterJoin), existing), "join preserves existing lines")
+	require.Contains(t, string(afterJoin), "/.tiller/walkthroughs/\n")
+
+	_, _, code = execCLI(t, "join", "--as", "jc")
+	require.Equal(t, 0, code)
+	afterSecondJoin, err := os.ReadFile(gitignorePath)
+	require.NoError(t, err)
+	require.Equal(t, string(afterJoin), string(afterSecondJoin), "second join changes nothing")
+
+	// Remove the walkthrough entry and confirm upgrade --project-only restores it idempotently.
+	withoutWalkthrough := strings.Split(string(afterJoin), "# Generated walkthrough output")[0]
+	require.NoError(t, os.WriteFile(gitignorePath, []byte(withoutWalkthrough), 0o644))
+
+	_, _, code = execCLI(t, "upgrade", "--project-only")
+	require.Equal(t, 0, code)
+	afterRefresh, err := os.ReadFile(gitignorePath)
+	require.NoError(t, err)
+	require.True(t, strings.HasPrefix(string(afterRefresh), withoutWalkthrough))
+	require.Contains(t, string(afterRefresh), "/.tiller/walkthroughs/\n")
+
+	_, _, code = execCLI(t, "upgrade", "--project-only")
+	require.Equal(t, 0, code)
+	afterSecondRefresh, err := os.ReadFile(gitignorePath)
+	require.NoError(t, err)
+	require.Equal(t, string(afterRefresh), string(afterSecondRefresh), "second project refresh changes nothing")
 }

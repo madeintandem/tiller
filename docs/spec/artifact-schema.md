@@ -104,6 +104,7 @@ Everything Tiller owns lives under `.tiller/` at the repo root, beside the code 
     order.yml                      # root soft order: recorded epic sequence; created by `tiller order` or an amendment approval that mints an epic
     identity.yml                   # LOCAL, git-ignored: who I am on this checkout (contributor: <id>); written by `tiller join`
     local.yml                      # LOCAL, git-ignored, optional: my own preferences on this checkout; hand-edited, never written by Tiller
+    walkthroughs/                  # LOCAL, git-ignored: generated walkthrough scenarios, results, stops, and stamps; excluded from search and the console
     .cache/                        # GENERATED transaction metadata, git-ignored
       lock                         # exclusive repository mutation lock; present only while held
       journal.yml                  # recoverable operation plan and preimages; present only during or after an unfinished mutation
@@ -304,6 +305,12 @@ console:
 | `console.open` | Whether `tiller serve` opens the console in a browser once its port is bound. Absent means yes. An explicit `--open` or `--open=false` on the command line beats this value, and this value beats `BROWSER=none` in the environment. See [tiller serve](./cli-surface.md#tiller-serve). |
 
 Keys this binary does not know are tolerated, so an older binary never refuses a newer file. A file that is present but cannot be parsed is a real error the reading command refuses, `local_settings_unreadable`, rather than a silent fall back to defaults that would hide the typo.
+
+---
+
+## Local walkthrough output: `walkthroughs/`
+
+`.tiller/walkthroughs/` holds local, transient generated walkthrough output (scenarios, result files, stops, and commit stamps), one directory per node key. It is gitignored (managed by `tiller join` and `tiller upgrade --project-only` via `/.tiller/walkthroughs/`), never committed, and excluded from `tiller search` and the console so throwaway credentials and generated files never enter the served corpus.
 
 ---
 

@@ -148,6 +148,7 @@ Before versioning, it helps to see the whole footprint, because the artifacts ve
 | `.tiller/` data | the repo | yes | yes, hard; this is the schema |
 | `.tiller/identity.yml` | the repo, per checkout | no; gitignored | no; the local "who I am here" |
 | `.tiller/local.yml` | the repo, per checkout, optional | no; gitignored | no; hand-edited preferences, never written by Tiller |
+| `.tiller/walkthroughs/` | the repo, per checkout, optional | no; gitignored | no; local generated walkthrough output, excluded from search and the console |
 | Retained executables | `~/.local/share/tiller/previous/<version>-<sha256>/tiller` | no | verified outgoing builds for explicit recovery; not automatic dispatch |
 | Engine cache (unbuilt) | planned `~/.cache/tiller/versions/`, per machine | no | per required project line; rebuildable |
 | Shell completions | the shell's completion dir, per machine | no | cosmetically |
