@@ -1,0 +1,13 @@
+id: EV-7zqczw
+type: eval.feature
+at: 2026-12-03T21:05:45.101902Z
+contributor: jc
+command: eval feature F-zonir2
+targets:
+    - F-zonir2
+before:
+    status: active
+after:
+    status: active
+files:
+    - path: .tiller/epics/walkthrough/features/skill/feature.yml

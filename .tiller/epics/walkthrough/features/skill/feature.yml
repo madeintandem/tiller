@@ -65,7 +65,7 @@ gates:
         kind: command
         status: pending
         run_by: jc
-        run_at: 2026-12-03T21:05:25.53818Z
+        run_at: 2026-12-03T21:05:45.101749Z
         against:
             kind: git_commit
             value: git:3b4d0fd
@@ -101,11 +101,17 @@ gates:
                     - kind: command_output
                       ref: artifacts/tiller/gates/eval-C4-3b4d0fd-out-90f364d76610c93f76e23189794a048687900190fa4638d33a6d7989a3395f8e.txt
             C5:
-                status: pending
+                status: needs_attestation
+                evidence:
+                    - kind: rubric_output
+                      ref: artifacts/tiller/evals/F-zonir2-C5-out-e0c6b227faccfbe270a2c3553dd5582d387d45f08b7f3ab6f971646eabc3d753.json
             C6:
                 status: needs_attestation
             C7:
-                status: pending
+                status: needs_attestation
+                evidence:
+                    - kind: rubric_output
+                      ref: artifacts/tiller/evals/F-zonir2-C7-out-6fbfb9a1ebb73c32f834d02d8e4224ceb5c2d3bde0279e3adc38509570d3ba11.json
     lint:
         required: true
         kind: command
