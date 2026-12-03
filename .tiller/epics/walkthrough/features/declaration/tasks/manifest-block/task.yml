@@ -1,7 +1,7 @@
 id: T-7k4vsp
 key: walkthrough/declaration/manifest-block
 title: Parse and validate the walkthrough manifest block
-status: check
+status: in_review
 blocked: false
 started: true
 owner: jc
@@ -18,6 +18,12 @@ accepted_against:
         observed_at: 2026-12-03T20:24:59.45836Z
 branch: tiller/walkthrough/declaration/manifest-block
 started_grain: epic
+review_ref:
+    branch: tiller/walkthrough/declaration/manifest-block
+    head:
+        kind: git_commit
+        value: git:72cdb32
+        observed_at: 2026-12-03T20:31:56.906247Z
 gates:
     build:
         required: true
