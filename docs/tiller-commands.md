@@ -1,6 +1,6 @@
 # Tiller commands
 
-Every command Tiller v1.1.0 exposes (schema 16, orientation generation 64, eleven embedded
+Every command Tiller v1.1.0 exposes (schema 16, orientation generation 65, twelve embedded
 skills), with stubs where an id, key, or text goes. When this page and
 `tiller <command> --help` disagree, the binary wins.
 
@@ -150,7 +150,7 @@ tiller next --all                  # every legal move, ranked
 tiller guide                       # the ranked list, then the skill for the top agent move
 tiller guide <skill>               # orient | derive-baseline | decompose | specify | execute |
                                    # capture | mend-drift | amend | design-brief |
-                                   # code-review | upgrade
+                                   # code-review | walkthrough | upgrade
 tiller readout <seam>              # orient | derive-baseline | decompose | specify | execute | amend
 tiller readout <seam> --since <sha> # the lighter correction block instead: what the event stream
                                    # recorded since that commit, the one the last block reported
@@ -206,6 +206,13 @@ tweaks, and chores land `proposed` through `tiller add`, and plan changes land a
 through `tiller intake`. "fix B2 on its branch", "drop CH1", and "commit the review" are
 the other verbs. Every disposition is one commit; approval stays with you. There is no review
 command or `code-review` readout seam.
+
+`tiller guide walkthrough` and `tiller guide walkthrough --json` deliver the walkthrough skill and
+take no target node. Ask the agent explicitly to set up the walkthrough harness, walk through one
+feature, epic, bug, or tweak on throwaway data, or take a running walkthrough down. Walkthroughs
+require a valid `walkthrough:` declaration in `.tiller/tiller.yml` (reported by `tiller status
+--json`), write local generated output under `.tiller/walkthroughs/`, and record no Tiller state,
+gate, or event. There is no `tiller walkthrough` command or `walkthrough` readout seam.
 
 `tiller guide upgrade` delivers the upgrade skill and takes no target. Ask the agent explicitly, for
 example "upgrade Tiller" or "refresh this checkout's guidance". The request authorizes only the
