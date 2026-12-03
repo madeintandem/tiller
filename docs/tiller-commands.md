@@ -1240,7 +1240,7 @@ tiller completion bash|fish|powershell|zsh
 ## Reads
 
 ```sh
-tiller status                                                # project summary
+tiller status                                                # project summary (includes walkthrough field in --json when declared)
 tiller status <noun> <node>                                  # state, next moves, basis drift, relationships
 tiller show <noun> <node>                                    # the node in full: gates, criteria, attestations, basis
 tiller ls <noun> [--status <state>] [--owner <id>] [--contributor <id>] [--epic <epic>] [--feature <feature>]

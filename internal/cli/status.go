@@ -352,6 +352,13 @@ func renderStatusHuman(s ProjectSummary) string {
 	if len(s.OrderRefs) > 0 {
 		fmt.Fprintf(&b, "\nOrder: %s", strings.Join(s.OrderRefs, ", "))
 	}
+	if s.Walkthrough != nil {
+		if s.Walkthrough.Valid {
+			fmt.Fprint(&b, "\nWalkthrough: declared")
+		} else {
+			fmt.Fprint(&b, "\nWalkthrough: declared but invalid; run tiller check readiness")
+		}
+	}
 	// The uncommitted-state line prints only when something under
 	// .tiller/ is actually dirty, the same show-only-what-is-there rule Order
 	// above already follows; it is informational, so it never gates.

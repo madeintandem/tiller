@@ -1,0 +1,15 @@
+id: EV-ajfkc8
+type: start.task
+at: 2026-12-03T20:31:57.326452Z
+contributor: jc
+command: start task T-zgncha
+targets:
+    - T-zgncha
+before:
+    status: ready
+after:
+    branch: tiller/walkthrough/declaration/status-field
+    started: true
+    status: in_progress
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/status-field/task.yml

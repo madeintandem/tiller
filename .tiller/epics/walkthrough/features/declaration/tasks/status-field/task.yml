@@ -1,9 +1,10 @@
 id: T-zgncha
 key: walkthrough/declaration/status-field
 title: Report the walkthrough declaration in status
-status: ready
+status: in_review
 blocked: false
-started: false
+started: true
+owner: jc
 proposed_by: jc
 depends_on:
     - T-7k4vsp
@@ -17,3 +18,57 @@ accepted_against:
         kind: git_commit
         value: git:0fcde42
         observed_at: 2026-12-03T20:24:59.486299Z
+branch: tiller/walkthrough/declaration/status-field
+started_grain: epic
+review_ref:
+    branch: tiller/walkthrough/declaration/status-field
+    head:
+        kind: git_commit
+        value: git:f1449c2
+        observed_at: 2026-12-03T20:36:26.516339Z
+gates:
+    build:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:33:05.734157Z
+        against:
+            kind: git_commit
+            value: git:5e9f1eb
+            observed_at: 2026-12-03T20:33:05.64997Z
+        code: sha256:10c5a3699dc1ef3c1019179eaa6305580cdd86c53554688616144f2f353d230f
+        config: sha256:18320c22f2caf93ef8889a10bef882a38b42ed91315ccd9812f0f36b70cd0293
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/build-5e9f1eb-out-7667e0c0b29b6ae418b58ff64e7457afeaca2a3700e6f2b523bc7980446fd6f6.txt
+    lint:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:33:05.734157Z
+        against:
+            kind: git_commit
+            value: git:5e9f1eb
+            observed_at: 2026-12-03T20:33:05.64997Z
+        code: sha256:10c5a3699dc1ef3c1019179eaa6305580cdd86c53554688616144f2f353d230f
+        config: sha256:3e2200b186b8956fc97ea2649af0d75769e37e0a9be48ccbe6e28938a4fa9120
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/lint-5e9f1eb-out-685d158f951e3eb11749d2e519a64eba4f57dcc93cd562eaee2cc9457f72846e.txt
+    tests:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-03T20:33:05.734157Z
+        against:
+            kind: git_commit
+            value: git:5e9f1eb
+            observed_at: 2026-12-03T20:33:05.64997Z
+        code: sha256:10c5a3699dc1ef3c1019179eaa6305580cdd86c53554688616144f2f353d230f
+        config: sha256:6031ffcd18b874f5607c7dcacb78599ef98ded9055b2ccf545771b8b5135c512
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/tests-5e9f1eb-out-e6b19ee6be71751cf0f757b5a9973afad8cbe164c9beafc5992903f7eb0f5128.txt

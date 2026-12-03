@@ -1,0 +1,16 @@
+id: EV-2s89lk
+type: submit.task
+at: 2026-12-03T20:36:26.516525Z
+contributor: jc
+command: submit task T-zgncha
+targets:
+    - T-zgncha
+before:
+    status: check
+after:
+    review_ref:
+        branch: tiller/walkthrough/declaration/status-field
+        head: git:f1449c2
+    status: in_review
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/status-field/task.yml
