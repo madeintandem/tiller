@@ -8,7 +8,7 @@ A developer builds a set of features with Tiller. The tests are green and the ev
 
 To do that they need records in particular states: a claim returned twice for correction, a reviewer with an empty queue, an account one day from expiry. Keeping a standing set of test records in all those states is more mental overhead than it is worth, and standing data goes stale. A screen that looks wrong because its records predate a migration costs an investigation and turns out not to be a bug.
 
-The need first showed up on CALCTP. It applies to any project with screens.
+The need first showed up on a client project. It applies to any project with screens.
 
 ## The idea
 
