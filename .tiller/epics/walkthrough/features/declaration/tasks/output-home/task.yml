@@ -1,7 +1,7 @@
 id: T-fxr88r
 key: walkthrough/declaration/output-home
 title: Give walkthrough output an ignored, unserved home
-status: in_review
+status: done
 blocked: false
 started: true
 owner: jc
@@ -24,6 +24,7 @@ review_ref:
         kind: git_commit
         value: git:388c320
         observed_at: 2026-12-03T20:41:08.024533Z
+done_basis: ancestry
 gates:
     build:
         required: true

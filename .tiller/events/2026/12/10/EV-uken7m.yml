@@ -1,0 +1,14 @@
+id: EV-uken7m
+type: sync.feature
+at: 2026-12-10T02:26:17.423355Z
+contributor: jc
+command: sync feature F-dgfk95
+targets:
+    - F-dgfk95
+before:
+    status: active
+after:
+    basis: rollup
+    status: done
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/feature.yml

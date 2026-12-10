@@ -1,7 +1,7 @@
 id: E-jh5ldi
 key: walkthrough
 title: Walk through built work on throwaway data
-status: ready
+status: done
 blocked: false
 source: '.tiller/design/2026-11-30-walkthrough-design.md#L5-L19, #L21-L40'
 order:
@@ -169,3 +169,15 @@ recovered_review:
             value: git:6153d75e607b126c73c3287667b319b520217ba3
             path: .tiller/epics/walkthrough/features/skill/tasks/orientation-entry/task.yml
             observed_at: 2026-12-10T02:26:00.817655Z
+verified_against:
+    spec:
+        kind: git_blob
+        value: git:aa5bb14a23056ebe54367e56318a613ca7cd8d1a
+        path: .tiller/epics/walkthrough/epic.md
+        observed_at: 2026-12-10T02:26:18.174379Z
+    commit:
+        kind: git_commit
+        value: git:789dcef
+        observed_at: 2026-12-10T02:26:16.038034Z
+    surfaces: []
+done_basis: rollup

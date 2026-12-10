@@ -1,7 +1,7 @@
 id: T-7k4vsp
 key: walkthrough/declaration/manifest-block
 title: Parse and validate the walkthrough manifest block
-status: in_review
+status: done
 blocked: false
 started: true
 owner: jc
@@ -24,6 +24,7 @@ review_ref:
         kind: git_commit
         value: git:72cdb32
         observed_at: 2026-12-03T20:31:56.906247Z
+done_basis: ancestry
 gates:
     build:
         required: true

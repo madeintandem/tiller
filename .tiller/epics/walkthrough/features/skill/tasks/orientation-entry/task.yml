@@ -1,7 +1,7 @@
 id: T-zgs8sg
 key: walkthrough/skill/orientation-entry
 title: Name the walkthrough skill in orientation at generation 65
-status: in_review
+status: done
 blocked: false
 started: true
 owner: jc
@@ -26,6 +26,7 @@ review_ref:
         kind: git_commit
         value: git:f4d79d2
         observed_at: 2026-12-03T20:54:09.671187Z
+done_basis: ancestry
 gates:
     build:
         required: true

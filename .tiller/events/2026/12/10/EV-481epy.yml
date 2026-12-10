@@ -1,0 +1,14 @@
+id: EV-481epy
+type: sync.tweak
+at: 2026-12-10T02:26:18.268215Z
+contributor: jc
+command: sync tweak TW-1iub5f
+targets:
+    - TW-1iub5f
+before:
+    status: in_review
+after:
+    basis: ancestry
+    status: done
+files:
+    - path: .tiller/tweaks/human-centered-software-factory-messaging/tweak.yml

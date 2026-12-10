@@ -1,7 +1,7 @@
 id: T-zgncha
 key: walkthrough/declaration/status-field
 title: Report the walkthrough declaration in status
-status: in_review
+status: done
 blocked: false
 started: true
 owner: jc
@@ -26,6 +26,7 @@ review_ref:
         kind: git_commit
         value: git:f1449c2
         observed_at: 2026-12-03T20:36:26.516339Z
+done_basis: ancestry
 gates:
     build:
         required: true

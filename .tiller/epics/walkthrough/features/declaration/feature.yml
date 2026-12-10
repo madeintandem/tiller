@@ -1,7 +1,7 @@
 id: F-dgfk95
 key: walkthrough/declaration
 title: Declare a walkthrough harness in the manifest
-status: active
+status: done
 blocked: false
 source: '.tiller/design/2026-11-30-walkthrough-design.md#L71, #L83, #L85, #L89-L99, #L112-L113'
 change_type: modify
@@ -37,6 +37,83 @@ accepted_against:
         kind: git_commit
         value: git:0fcde42
         observed_at: 2026-12-03T20:24:59.440733Z
+verified_against:
+    spec:
+        kind: git_blob
+        value: git:d5f7a325840ab85fef7eb0948ec4db8b657ac0ba
+        path: .tiller/epics/walkthrough/features/declaration/feature.md
+        observed_at: 2026-12-10T02:26:17.116521Z
+    eval:
+        kind: git_blob
+        value: git:89e3ebc93183d6fa36cb27f8e01ae206bda5a510
+        path: .tiller/epics/walkthrough/features/declaration/feature.eval.md
+        observed_at: 2026-12-10T02:26:17.116521Z
+    commit:
+        kind: git_commit
+        value: git:789dcef
+        observed_at: 2026-12-10T02:26:16.038034Z
+    surfaces:
+        - path: internal/store/manifest.go
+          kind: git_blob
+          value: git:d26fa2478a78f6a358547b2433e49b27ef214251
+          inventory:
+            - internal/store/manifest.go
+          observed_at: 2026-12-10T02:26:17.116521Z
+        - path: internal/cli/status.go
+          kind: git_blob
+          value: git:e395e0af2f9490429a79ed602a3870763f9c4b28
+          inventory:
+            - internal/cli/status.go
+          observed_at: 2026-12-10T02:26:17.116521Z
+        - path: internal/cli/gitignore.go
+          kind: git_blob
+          value: git:a2854f8843f761705ec7f9ce977d9dc0ad82f487
+          inventory:
+            - internal/cli/gitignore.go
+          observed_at: 2026-12-10T02:26:17.116521Z
+        - path: docs/spec/artifact-schema.md
+          kind: git_blob
+          value: git:555803295a0cfabf15b6e455b53a34e884523982
+          inventory:
+            - docs/spec/artifact-schema.md
+          observed_at: 2026-12-10T02:26:17.116521Z
+        - path: docs/spec/cli-surface.md
+          kind: git_blob
+          value: git:5cd9f82fdd518d5793ca94ddff3af6c3d7ededd3
+          inventory:
+            - docs/spec/cli-surface.md
+          observed_at: 2026-12-10T02:26:17.116521Z
+        - path: internal/views/summary.go
+          kind: git_blob
+          value: git:89af80ccaff4e2f9722e0f5f8dc179167586f5f6
+          inventory:
+            - internal/views/summary.go
+          observed_at: 2026-12-10T02:26:17.116521Z
+        - path: internal/corpus/corpus.go
+          kind: git_blob
+          value: git:b4d2954a5bbb382b848188411edc8fb5c427b449
+          inventory:
+            - internal/corpus/corpus.go
+          observed_at: 2026-12-10T02:26:17.116521Z
+        - path: internal/cli/init.go
+          kind: git_blob
+          value: git:a205964b46b86b1e1cc3ba90c73ae865d7859cb5
+          inventory:
+            - internal/cli/init.go
+          observed_at: 2026-12-10T02:26:17.116521Z
+        - path: docs/spec/distribution.md
+          kind: git_blob
+          value: git:6431e7ff5a06a1fbb54ca375ab965bbd73e772ef
+          inventory:
+            - docs/spec/distribution.md
+          observed_at: 2026-12-10T02:26:17.116521Z
+        - path: docs/tiller-commands.md
+          kind: git_blob
+          value: git:64f8f8084d1e75e33afb3897dff12834072b9e4c
+          inventory:
+            - docs/tiller-commands.md
+          observed_at: 2026-12-10T02:26:17.116521Z
+done_basis: rollup
 gates:
     build:
         required: true
@@ -135,3 +212,31 @@ gates:
         evidence:
             - kind: command_output
               ref: artifacts/tiller/gates/tests-fbdf386-out-4ec1b3571e815b58a68cd1a1dc2e95a8d16cbfb9639cabb5b5984e3c79591583.txt
+policy_violations:
+    - gate: evals
+      observed:
+        kind: git_commit
+        value: git:789dcef
+        observed_at: 2026-12-10T02:26:16.038034Z
+      status: pending
+      evidence_ref: artifacts/tiller/gates/eval-C1-fbdf386-out-daad9d436ac3652245d2e6710b8aaf4fceaee05f2e58cd84f6cb27255e7f88a1.txt
+    - gate: evals
+      observed:
+        kind: git_commit
+        value: git:789dcef
+        observed_at: 2026-12-10T02:26:16.038034Z
+      status: pending
+      source_revision:
+        kind: git_blob
+        value: git:0431c2f3e848812168587e39406173c6b4b4007b
+        path: .tiller/epics/walkthrough/features/declaration/feature.yml
+        observed_at: 2026-12-10T02:26:00.568657Z
+      unresolved_criteria:
+        - C6
+      evidence_refs:
+        - artifacts/tiller/evals/F-dgfk95-C6-out-2f99aedac1ab0e5618818676e7f09701e9a7e1f07b3077c01952eb5d58a84a2f.json
+        - artifacts/tiller/gates/eval-C1-fbdf386-out-daad9d436ac3652245d2e6710b8aaf4fceaee05f2e58cd84f6cb27255e7f88a1.txt
+        - artifacts/tiller/gates/eval-C2-fbdf386-out-b56db0d94547e123d9360d0cb0ca64dafe1031ebbc6953901a6a1861152b7f85.txt
+        - artifacts/tiller/gates/eval-C3-fbdf386-out-99f610effebd75ce2f623a5c481c4dc89f44a76da5cb054e165422e138bf440f.txt
+        - artifacts/tiller/gates/eval-C4-fbdf386-out-46c93557e59d8b9af55ff7e89ac89531ebb0c132a08a6b154a35b0ac65138125.txt
+        - artifacts/tiller/gates/eval-C5-fbdf386-out-79198f2db2a35f767b4b4c5c53c914b4f5f162bb2c4ca9e7ae3966acfeb29712.txt

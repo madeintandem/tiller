@@ -1,0 +1,14 @@
+id: EV-1cv0nu
+type: sync.feature
+at: 2026-12-10T02:26:18.11046Z
+contributor: jc
+command: sync feature F-zonir2
+targets:
+    - F-zonir2
+before:
+    status: active
+after:
+    basis: rollup
+    status: done
+files:
+    - path: .tiller/epics/walkthrough/features/skill/feature.yml

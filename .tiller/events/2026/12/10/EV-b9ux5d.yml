@@ -1,0 +1,14 @@
+id: EV-b9ux5d
+type: sync.task
+at: 2026-12-10T02:26:17.64415Z
+contributor: jc
+command: sync task T-j7lujo
+targets:
+    - T-j7lujo
+before:
+    status: in_review
+after:
+    basis: ancestry
+    status: done
+files:
+    - path: .tiller/epics/walkthrough/features/skill/tasks/reference-docs/task.yml

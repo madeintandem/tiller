@@ -1,0 +1,14 @@
+id: EV-lnaqqr
+type: sync.task
+at: 2026-12-10T02:26:17.489116Z
+contributor: jc
+command: sync task T-f5cdg2
+targets:
+    - T-f5cdg2
+before:
+    status: in_review
+after:
+    basis: ancestry
+    status: done
+files:
+    - path: .tiller/epics/walkthrough/features/skill/tasks/skill-text/task.yml

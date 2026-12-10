@@ -1,0 +1,14 @@
+id: EV-5ucyo2
+type: sync.task
+at: 2026-12-10T02:26:16.961458Z
+contributor: jc
+command: sync task T-fxr88r
+targets:
+    - T-fxr88r
+before:
+    status: in_review
+after:
+    basis: ancestry
+    status: done
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/output-home/task.yml

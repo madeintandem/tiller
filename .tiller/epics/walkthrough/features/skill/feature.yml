@@ -1,7 +1,7 @@
 id: F-zonir2
 key: walkthrough/skill
 title: The walkthrough skill
-status: active
+status: done
 blocked: false
 source: '.tiller/design/2026-11-30-walkthrough-design.md#L13-L19, #L21-L57, #L61-L87, #L111'
 change_type: modify
@@ -42,6 +42,117 @@ accepted_against:
         kind: git_commit
         value: git:0fcde42
         observed_at: 2026-12-03T20:25:07.466541Z
+verified_against:
+    spec:
+        kind: git_blob
+        value: git:ea0566a2809c947133713db42fef970016c9cd5b
+        path: .tiller/epics/walkthrough/features/skill/feature.md
+        observed_at: 2026-12-10T02:26:17.723831Z
+    eval:
+        kind: git_blob
+        value: git:9a768f0b8eeb56efa277f25ad6abc26b9e0aa1c0
+        path: .tiller/epics/walkthrough/features/skill/feature.eval.md
+        observed_at: 2026-12-10T02:26:17.723831Z
+    commit:
+        kind: git_commit
+        value: git:789dcef
+        observed_at: 2026-12-10T02:26:16.038034Z
+    surfaces:
+        - path: internal/skills
+          kind: git_tree
+          value: git:ed7af1122a0e93afb22548ac4260be237cc90879
+          inventory:
+            - internal/skills/amend/SKILL.md
+            - internal/skills/capture/SKILL.md
+            - internal/skills/code-review/SKILL.md
+            - internal/skills/code_review_selection_test.go
+            - internal/skills/decompose/SKILL.md
+            - internal/skills/derive-baseline/SKILL.md
+            - internal/skills/design-brief/SKILL.md
+            - internal/skills/execute/SKILL.md
+            - internal/skills/instruction_contract_test.go
+            - internal/skills/mend-drift/SKILL.md
+            - internal/skills/orient/SKILL.md
+            - internal/skills/skills.go
+            - internal/skills/skills_test.go
+            - internal/skills/specify/SKILL.md
+            - internal/skills/upgrade/SKILL.md
+            - internal/skills/walkthrough/SKILL.md
+            - internal/skills/walkthrough_test.go
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: internal/gen/orientation.go
+          kind: git_blob
+          value: git:bb00e9f236debd9f40f8f9bcffa6d645d57d4c7a
+          inventory:
+            - internal/gen/orientation.go
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: internal/gen/orientation_test.go
+          kind: git_blob
+          value: git:f7ba563b9be99cd5369e27f66cc7c0c6e1760c2b
+          inventory:
+            - internal/gen/orientation_test.go
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: docs/spec/skill-set.md
+          kind: git_blob
+          value: git:63d295eeb02db48098f0f7b1103feda012366732
+          inventory:
+            - docs/spec/skill-set.md
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: internal/skills/skills.go
+          kind: git_blob
+          value: git:0edfe16304a67e197df191c694821c720d74974c
+          inventory:
+            - internal/skills/skills.go
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: docs/spec/distribution.md
+          kind: git_blob
+          value: git:6431e7ff5a06a1fbb54ca375ab965bbd73e772ef
+          inventory:
+            - docs/spec/distribution.md
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: docs/spec/cli-surface.md
+          kind: git_blob
+          value: git:5cd9f82fdd518d5793ca94ddff3af6c3d7ededd3
+          inventory:
+            - docs/spec/cli-surface.md
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: docs/tiller-commands.md
+          kind: git_blob
+          value: git:64f8f8084d1e75e33afb3897dff12834072b9e4c
+          inventory:
+            - docs/tiller-commands.md
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: README.md
+          kind: git_blob
+          value: git:4a735f67d19bec4ea36a1c23432fde8776faa954
+          inventory:
+            - README.md
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: site/src/content/docs/skills.md
+          kind: git_blob
+          value: git:575c18d54bc22e56458a5c69cc91a2a5705cbede
+          inventory:
+            - site/src/content/docs/skills.md
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: site/src/content/docs/quickstart.md
+          kind: git_blob
+          value: git:557a17b4238918853eff9476e8c9bf1df0b3e62a
+          inventory:
+            - site/src/content/docs/quickstart.md
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: site/src/content/docs/source-quickstart.md
+          kind: git_blob
+          value: git:52ba8dad0376a48c65638d6c2c54e5efaadf484e
+          inventory:
+            - site/src/content/docs/source-quickstart.md
+          observed_at: 2026-12-10T02:26:17.723831Z
+        - path: site/src/pages/index.astro
+          kind: git_blob
+          value: git:2cd597e5a7e029b8ff5ffe5f039a772ea36c57fb
+          inventory:
+            - site/src/pages/index.astro
+          observed_at: 2026-12-10T02:26:17.723831Z
+done_basis: rollup
 gates:
     build:
         required: true
@@ -146,3 +257,33 @@ gates:
         evidence:
             - kind: command_output
               ref: artifacts/tiller/gates/tests-0fcdc13-out-a7a76e4c59ba977cb2fcdb8f4d80a9572813e3db1c410346111b631ebc0fdac2.txt
+policy_violations:
+    - gate: evals
+      observed:
+        kind: git_commit
+        value: git:789dcef
+        observed_at: 2026-12-10T02:26:16.038034Z
+      status: pending
+      evidence_ref: artifacts/tiller/gates/eval-C1-3b4d0fd-out-20f1686558f2c5e1f57731f5fe032c6c638ef65e18cfee15b2b1e3ec6f560244.txt
+    - gate: evals
+      observed:
+        kind: git_commit
+        value: git:789dcef
+        observed_at: 2026-12-10T02:26:16.038034Z
+      status: pending
+      source_revision:
+        kind: git_blob
+        value: git:54def3eee56763a477ff8e17866fcda06ebf9dd4
+        path: .tiller/epics/walkthrough/features/skill/feature.yml
+        observed_at: 2026-12-10T02:26:00.620385Z
+      unresolved_criteria:
+        - C5
+        - C6
+        - C7
+      evidence_refs:
+        - artifacts/tiller/evals/F-zonir2-C5-out-e0c6b227faccfbe270a2c3553dd5582d387d45f08b7f3ab6f971646eabc3d753.json
+        - artifacts/tiller/evals/F-zonir2-C7-out-6fbfb9a1ebb73c32f834d02d8e4224ceb5c2d3bde0279e3adc38509570d3ba11.json
+        - artifacts/tiller/gates/eval-C1-3b4d0fd-out-20f1686558f2c5e1f57731f5fe032c6c638ef65e18cfee15b2b1e3ec6f560244.txt
+        - artifacts/tiller/gates/eval-C2-3b4d0fd-out-869c03507740f7b6cdd06353f9956f4f8e6e3db41af258e469ef3ff6c232b2d3.txt
+        - artifacts/tiller/gates/eval-C3-3b4d0fd-out-a1b9d220d10bba6be841c690e33af39e04871dd71a0d67bb7826ac4f8cda5935.txt
+        - artifacts/tiller/gates/eval-C4-3b4d0fd-out-90f364d76610c93f76e23189794a048687900190fa4638d33a6d7989a3395f8e.txt

@@ -1,7 +1,7 @@
 id: T-f5cdg2
 key: walkthrough/skill/skill-text
 title: Write the walkthrough skill and add it to the catalog
-status: in_review
+status: done
 blocked: false
 started: true
 owner: jc
@@ -24,6 +24,7 @@ review_ref:
         kind: git_commit
         value: git:8898591
         observed_at: 2026-12-03T20:50:04.813295Z
+done_basis: ancestry
 gates:
     build:
         required: true

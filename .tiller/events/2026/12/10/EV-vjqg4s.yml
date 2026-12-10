@@ -1,0 +1,14 @@
+id: EV-vjqg4s
+type: sync.task
+at: 2026-12-10T02:26:16.811354Z
+contributor: jc
+command: sync task T-7k4vsp
+targets:
+    - T-7k4vsp
+before:
+    status: in_review
+after:
+    basis: ancestry
+    status: done
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/manifest-block/task.yml

@@ -1,0 +1,14 @@
+id: EV-5qad49
+type: sync.epic
+at: 2026-12-10T02:26:18.191154Z
+contributor: jc
+command: sync epic E-jh5ldi
+targets:
+    - E-jh5ldi
+before:
+    status: ready
+after:
+    basis: rollup
+    status: done
+files:
+    - path: .tiller/epics/walkthrough/epic.yml
