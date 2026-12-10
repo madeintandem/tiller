@@ -118,7 +118,7 @@ describe("MapCanvas: the mind map", () => {
     const { container } = renderCanvas({ viewport: { x: 10, y: 20, k: 2 } });
     const layer = container.querySelector(".map-card-layer") as HTMLElement;
     expect(layer.style.transform).toBe("translate(-20px, -40px) scale(2)");
-    expect(layer.style.transformOrigin).toBe("0 0");
+    expect(layer.style.transformOrigin).toBe("0px 0px");
     expect(container.querySelector(".map-wires")).toHaveAttribute("transform", "translate(-20 -40) scale(2)");
     // And no viewBox is left to disagree with either of them.
     expect(container.querySelector(".map-svg")).not.toHaveAttribute("viewBox");
@@ -668,9 +668,9 @@ describe("MapCard", () => {
       if (!this.classList.contains("map-dock")) {
         return { ...frame, toJSON: () => undefined } as DOMRect;
       }
-      const worn = /translate\((-?[\d.]+)px, (-?[\d.]+)px\)/.exec(this.style.transform);
+      const worn = /translate\((-?[\d.]+)px(?:, (-?[\d.]+)px)?\)/.exec(this.style.transform);
       const dx = worn === null ? 0 : Number(worn[1]);
-      const dy = worn === null ? 0 : Number(worn[2]);
+      const dy = worn?.[2] === undefined ? 0 : Number(worn[2]);
       return {
         ...card,
         x: card.x + dx,
@@ -720,7 +720,7 @@ describe("MapCard", () => {
     const { dock, head } = renderDock();
     fireEvent.pointerDown(head, { button: 0, clientX: 900, clientY: 60 });
     fireEvent.pointerMove(head, { buttons: 1, clientX: -500, clientY: -500 });
-    expect(dock.style.transform).toBe("translate(-864px, 0px)");
+    expect(dock.style.transform).toBe("translate(-864px)");
     fireEvent.pointerMove(head, { buttons: 1, clientX: 5000, clientY: 5000 });
     expect(dock.style.transform).toBe("translate(16px, 352px)");
   });
@@ -735,7 +735,7 @@ describe("MapCard", () => {
     fireEvent.pointerDown(head, { button: 0, clientX: 900, clientY: 60 });
     fireEvent.pointerMove(head, { buttons: 1, clientX: -500, clientY: 60 });
     fireEvent.pointerUp(head);
-    expect(dock.style.transform).toBe("translate(-864px, 0px)");
+    expect(dock.style.transform).toBe("translate(-864px)");
     // The window narrows by 400: the frame's right edge and the card's home
     // both move 400 left, so the card, still wearing -864, now starts at -400.
     frame.right = 800;
@@ -744,7 +744,7 @@ describe("MapCard", () => {
     card.x = 464;
     card.right = 784;
     fireEvent(window, new Event("resize"));
-    expect(dock.style.transform).toBe("translate(-464px, 0px)");
+    expect(dock.style.transform).toBe("translate(-464px)");
   });
 
   it("ends a drag whose release it never saw, on the first move with no button held", () => {
