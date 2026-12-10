@@ -1,0 +1,13 @@
+id: EV-wt10ok
+type: spec.feature
+at: 2026-12-03T20:12:11.09124Z
+contributor: jc
+command: spec feature F-zonir2
+targets:
+    - F-zonir2
+before:
+    status: draft
+after:
+    status: specced
+files:
+    - path: .tiller/epics/walkthrough/features/skill/feature.yml

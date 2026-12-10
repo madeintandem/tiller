@@ -101,3 +101,27 @@ func TestWalkSkipsUsageDirectory(t *testing.T) {
 	}))
 	require.Equal(t, []string{".tiller/orientation.md"}, paths)
 }
+
+func TestWalkthroughOutputExcludedFromWalkAndServe(t *testing.T) {
+	root := t.TempDir()
+	wtDir := filepath.Join(root, ".tiller", "walkthroughs", "billing-checkout")
+	require.NoError(t, os.MkdirAll(wtDir, 0o755))
+	require.NoError(t, os.WriteFile(filepath.Join(wtDir, "stops.md"), []byte("# stops\n"), 0o644))
+	require.NoError(t, os.WriteFile(filepath.Join(wtDir, "bad.md"), []byte("bad\x00\xff"), 0o644))
+	require.NoError(t, os.WriteFile(filepath.Join(root, ".tiller", "orientation.md"), []byte("guidance\n"), 0o644))
+	require.NoError(t, os.MkdirAll(filepath.Join(root, ".tiller", "reviews"), 0o755))
+	require.NoError(t, os.WriteFile(filepath.Join(root, ".tiller", "reviews", "x.md"), []byte("review\n"), 0o644))
+
+	var paths []string
+	require.NoError(t, corpus.Walk(context.Background(), root, func(d corpus.Document) error {
+		paths = append(paths, d.Path)
+		return nil
+	}))
+	require.Equal(t, []string{".tiller/orientation.md", ".tiller/reviews/x.md"}, paths)
+
+	require.False(t, corpus.Servable(".tiller/walkthroughs"))
+	require.False(t, corpus.Servable(".tiller/walkthroughs/billing-checkout/stops.md"))
+	require.True(t, corpus.Servable(".tiller/reviews/x.md"))
+	require.True(t, corpus.Servable(".tiller/walkthroughs.md"))
+	require.True(t, corpus.Servable(".tiller/epics/walkthrough/walkthroughs/x.md"))
+}

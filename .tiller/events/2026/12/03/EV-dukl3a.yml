@@ -1,0 +1,13 @@
+id: EV-dukl3a
+type: eval.feature
+at: 2026-12-03T21:05:25.303413Z
+contributor: jc
+command: eval feature F-dgfk95
+targets:
+    - F-dgfk95
+before:
+    status: active
+after:
+    status: active
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/feature.yml

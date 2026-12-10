@@ -1,0 +1,12 @@
+id: EV-j4fwfp
+type: amendment_staged
+at: 2026-12-03T19:38:01.408293Z
+contributor: jc
+command: amend A-lq5nvp --add-question
+targets:
+    - A-lq5nvp
+after:
+    index: 3
+    op: add-question
+files:
+    - path: .tiller/amendments/A-lq5nvp-2026-11-30-walkthrough-design.yml

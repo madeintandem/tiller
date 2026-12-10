@@ -11,7 +11,7 @@ tiller guide            # the same list, then the skill for the top agent move
 tiller guide execute    # prints that skill in full
 ```
 
-This build, stamped v1.1.0, carries eleven skills. Eight of them are the workflow seams:
+This build, stamped v1.1.0, carries twelve skills. Eight of them are the workflow seams:
 
 - `orient` reads state, relays the ranked next moves, and stops for your go.
 - `derive-baseline` derives or translates as-is docs and stops at human per-doc confirmation.
@@ -22,7 +22,7 @@ This build, stamped v1.1.0, carries eleven skills. Eight of them are the workflo
 - `mend-drift` reads a drift candidate and drafts the smallest honest fix.
 - `amend` stages a reshape for human approval.
 
-The other three run only when you ask for them: `design-brief` exports a brief for a design tool, `code-review` reviews what a node delivered, and `upgrade` updates Tiller, migrates the checkout's schema, or refreshes its generated guidance. All three are described below.
+The other four run only when you ask for them: `design-brief` exports a brief for a design tool, `code-review` reviews what a node delivered, `walkthrough` exercises built work on throwaway data through a project-declared harness, and `upgrade` updates Tiller, migrates the checkout's schema, or refreshes its generated guidance. All four are described below.
 
 This page covers what each skill does. [Concepts](/tiller/concepts/) owns the model they work in: the tree, the gates, review grain, ownership, and the shelves. Rules that every skill shares, such as the recovery protocol, the correction table, and how to name a node, live once in the generated `.tiller/orientation.md`, which every skill reads first.
 
@@ -213,4 +213,19 @@ Bugs, tweaks, and chores become `proposed` records attached to where they were f
 ```sh
 tiller guide code-review
 tiller guide code-review --json
+```
+
+## Walk through built work
+
+Ask the agent directly when you want to click through screens on throwaway data:
+
+> Walk through feature walkthrough/declaration
+
+First, ask the agent to set up a walkthrough harness for your project. Setup inspects your stack, writes a harness in the project's own language and conventions (with no Tiller dependency), proves it on an empty store, lists side effects the harness does not isolate, and stops with the diff plus the `walkthrough:` block for `.tiller/tiller.yml`. Adding that block after reviewing the harness is what turns walkthroughs on.
+
+Once declared, any feature, epic, bug, or tweak can be walked through (tasks, chores, and batches are refused). The agent reads the node's acceptance contract, writes a disposable scenario under gitignored `.tiller/walkthroughs/` that creates synthetic records through valid application write paths and real throwaway sign-in accounts, runs the harness to bring up an isolated store and the application (web, mobile, or local native), and returns an ordered list of stops grouped by role with credentials, direct links or navigation targets, record states, criteria, and copyable `tiller attest` commands for manual criteria. Production is always refused, shared-store tagging requires an explicit `shared_store: true` opt-in in `.tiller/tiller.yml`, and walkthroughs record no gate, event, or evidence in Tiller. Ask to take it down when finished.
+
+```sh
+tiller guide walkthrough
+tiller guide walkthrough --json
 ```

@@ -14,7 +14,7 @@ else
   GITLEAKS=("$TMP/bin/gitleaks")
 fi
 
-mkdir -p "$TMP/safe" "$TMP/identifier-secret" "$TMP/value-secret" "$TMP/unrelated-secret"
+mkdir -p "$TMP/safe" "$TMP/identifier-secret" "$TMP/value-secret" "$TMP/unquoted-secret" "$TMP/unquoted-hex-secret" "$TMP/unrelated-secret"
 cat >"$TMP/safe/node-keys.txt" <<'EOF'
 key: "pay/refunds/second"
 Key: 'pay/refunds/second'
@@ -22,14 +22,23 @@ key := "pay/refunds/second"
 task.Key == "pay/refunds/second"
 "key": "pay/refunds/second"
 "--key", "pay/refunds/second"
+key: walkthrough/declaration
+key: walkthrough/skill
 EOF
 GENERIC_SECRET=$(printf '%s%s' \
   'm8Q2vK7xR4nP9cT6' \
   'wY3hF5jL1sD0bG4z')
+HEX_SECRET=$(printf '%s%s' \
+  '9f86d081884c7d65' \
+  '9a2feaa0c55ad015')
 printf 'apiKey: "%s"\n' "$GENERIC_SECRET" \
   >"$TMP/identifier-secret/credential.txt"
 printf 'key: "%s"\n' "$GENERIC_SECRET" \
   >"$TMP/value-secret/credential.txt"
+printf 'key: %s\n' "$GENERIC_SECRET" \
+  >"$TMP/unquoted-secret/credential.txt"
+printf 'key: %s\n' "$HEX_SECRET" \
+  >"$TMP/unquoted-hex-secret/credential.txt"
 GITHUB_PAT=$(printf 'ghp_%s%s' \
   'A1b2C3d4E5f6G7h8' \
   'I9j0K1l2M3n4O5p6Q7r8')
@@ -65,7 +74,7 @@ if ! run_scan "$TMP/safe"; then
   exit 1
 fi
 
-for fixture in "$TMP/identifier-secret" "$TMP/value-secret" "$TMP/unrelated-secret"; do
+for fixture in "$TMP/identifier-secret" "$TMP/value-secret" "$TMP/unquoted-secret" "$TMP/unquoted-hex-secret" "$TMP/unrelated-secret"; do
   set +e
   run_scan "$fixture"
   status=$?

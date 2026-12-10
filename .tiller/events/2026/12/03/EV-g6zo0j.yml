@@ -1,0 +1,16 @@
+id: EV-g6zo0j
+type: approve.epic
+at: 2026-12-03T20:01:24.340161Z
+contributor: jc
+command: approve amendment A-lq5nvp
+targets:
+    - E-jh5ldi
+    - A-lq5nvp
+before:
+    status: draft
+after:
+    amendment: A-lq5nvp
+    operation_index: 0
+    status: ready
+files:
+    - path: .tiller/epics/walkthrough/epic.yml

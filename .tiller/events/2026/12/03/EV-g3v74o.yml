@@ -1,0 +1,13 @@
+id: EV-g3v74o
+type: check.task
+at: 2026-12-03T20:49:51.098229Z
+contributor: jc
+command: check task T-f5cdg2
+targets:
+    - T-f5cdg2
+before:
+    status: in_progress
+after:
+    status: check
+files:
+    - path: .tiller/epics/walkthrough/features/skill/tasks/skill-text/task.yml

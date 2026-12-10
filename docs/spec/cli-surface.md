@@ -412,6 +412,8 @@ Registered-prose presence checks stay anchored under `.tiller/design/` and refus
 
 Readiness compares the on-disk `.tiller/orientation.md` stamp with the running binary and names both generations on mismatch. Behind the binary, the remedy is `tiller upgrade --project-only`; ahead of it, `tiller upgrade`. Refresh refuses higher on-disk generations rather than overwriting them. A missing or unrecognized stamp retains the existing readiness carve-out; maintenance can still repair missing artifacts.
 
+When `.tiller/tiller.yml` declares a `walkthrough` block with blank `up` or `down`, a blank environment name, or an environment named `production` or `prod` (trimmed, case-insensitive), readiness reports one `invalid_walkthrough` gap per problem while still allowing the manifest to load.
+
 ## Recording surfaces and dependencies
 
 `tiller link <epic|feature> <node> --surface <path>` unions cleaned paths, relative to the Tiller project root (the project directory in a nested project, not the repository root), into `surface.paths`. Repeat `--surface` for several paths or combine it with `--depends-on`. A surface names existing code, including a greenfield project's own shipped code. `modify` may omit it; `tiller spec feature` requires a non-empty surface for `replace` and `migrate`, regardless of project kind.
@@ -427,6 +429,7 @@ Containment also compares filesystem identities along both ancestor chains. Chan
 | `surface_reference` | 2 | Reference overlap in either direction. The refusal names the request and declared root; choose disjoint writable paths rather than a containing directory. |
 | `invalid_code_root_mode` | 3 | An empty or invalid declared mode. Correct the named entry in `.tiller/tiller.yml` to `surface` or `reference`. This check runs at the writer without requiring readiness first. |
 | `invalid_compact_after_days` | 3 | `events.compact_after_days` is set below 1. Correct it in `.tiller/tiller.yml` to a whole number of days, 1 or more, or remove it for the default of 7. |
+| `invalid_walkthrough` | 3 | A declared `walkthrough` block in `.tiller/tiller.yml` has a blank `up` or `down` command, a blank environment name, or an environment named `production` or `prod`. Fix or remove the block in `.tiller/tiller.yml`. |
 | `surface_unavailable` | 3 | Unexpected metadata inspection or reference-resolution failure, not nonexistence. Inspect the named path and cause, repair access or the reference declaration, and retry. An unresolvable reference root is not treated as writable. |
 
 These checks protect the recorded relationship, not external filesystem writes. Unrelated old surface entries are not revalidated during an addition or retroactively removed. A later deletion remains `missing_surface` drift.
@@ -901,6 +904,8 @@ The read commands are `tiller show <noun> <node>` for one node in full, `tiller 
 
 The bare status summary's Git inspection disables optional index writes. Reporting uncommitted `.tiller/` paths must not refresh cached file metadata in the caller's Git index, even when file timestamps have changed without content changes.
 
+When `.tiller/tiller.yml` declares a `walkthrough` block, `tiller status --json` includes a `walkthrough` object carrying `up`, `down`, `environments` (always an array), `shared_store`, `valid`, and `problems` (present when `valid` is `false`, holding the same messages readiness reports). When no block is declared, `walkthrough` is omitted so an undeclared project's JSON stays unchanged. Human-readable `tiller status` prints `Walkthrough: declared` or `Walkthrough: declared but invalid; run tiller check readiness` when declared, and prints nothing when absent.
+
 ### Rendering the tree and dependency order: tree, check readiness
 
 `tiller tree` shows labels and titles, with the title column set by the widest label and titles ellipsized to the terminal width at a TTY or 120 columns when piped. Address labels never truncate. `--files` adds paths beneath each node; vertical continuation bars preserve the spine when ancestors have later siblings.
@@ -1073,7 +1078,7 @@ Human output names the exact failed phase and remedy, and success names files to
 
 `tiller guide [<skill>]` prints the text of a Tiller skill, or with no argument prints the ranked next list and names the skill for its highest-ranked agent move. It is the harness-agnostic backstop: because the skills are plain files, an agent in a harness with no skill-discovery system reaches the same guidance through the CLI that a richer harness loads on its own. The [skill set](./skill-set.md) specifies the skills themselves; this is only the command that surfaces them.
 
-The current source catalog contains eleven named guides: `orient`, `derive-baseline`, `decompose`, `specify`, `execute`, `capture`, `mend-drift`, `amend`, `design-brief`, `code-review`, and `upgrade`. `decompose` carries what the retired `intake` skill taught; `intake` remains only as the command a person runs. `tiller guide design-brief` prints the complete embedded skill; `tiller guide design-brief --json` carries the same text through the existing guide envelope. It accepts no target-node argument. The developer names the epic, feature, or task in the explicit UI/UX brief or prototype-handoff request to the agent, which resolves keys, IDs, or an unambiguous conversational target using existing reads.
+The current source catalog contains twelve named guides: `orient`, `derive-baseline`, `decompose`, `specify`, `execute`, `capture`, `mend-drift`, `amend`, `design-brief`, `code-review`, `walkthrough`, and `upgrade`. `decompose` carries what the retired `intake` skill taught; `intake` remains only as the command a person runs. `tiller guide design-brief` prints the complete embedded skill; `tiller guide design-brief --json` carries the same text through the existing guide envelope. It accepts no target-node argument. The developer names the epic, feature, or task in the explicit UI/UX brief or prototype-handoff request to the agent, which resolves keys, IDs, or an unambiguous conversational target using existing reads.
 
 This named guide bypasses no lifecycle gate because generation makes no lifecycle move. Bare guide prints the ranked list and never selects the export automatically. The agent returns one self-contained seven-part Markdown snapshot, writing only an explicitly requested deliverable, with no new state, schema, lifecycle readout, or command. Export never performs maintenance.
 

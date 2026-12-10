@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -524,4 +525,76 @@ func TestStatusQuestionRelationshipsAreBidirectional(t *testing.T) {
 	require.Contains(t, questionOut, "  statement: "+statement)
 	require.Contains(t, questionOut, "  blocks: "+cliFeatureKey+" ("+featureID+")",
 		"answering never erases the question's durable forward relationship")
+}
+
+func TestWalkthroughStatusHumanAndJSON(t *testing.T) {
+	base := ProjectSummary{
+		Project: ProjectInfo{Name: "P", Key: "p", Kind: "greenfield"},
+	}
+
+	t.Run("render human lines", func(t *testing.T) {
+		require.NotContains(t, renderStatusHuman(base), "Walkthrough:")
+
+		declared := base
+		declared.Walkthrough = &views.WalkthroughInfo{
+			Up:           "bin/walkthrough up",
+			Down:         "bin/walkthrough down",
+			Environments: []string{},
+			Valid:        true,
+		}
+		gotDeclared := renderStatusHuman(declared)
+		require.Contains(t, gotDeclared, "\nWalkthrough: declared")
+		require.NotContains(t, gotDeclared, "bin/walkthrough up")
+		require.NotContains(t, gotDeclared, "bin/walkthrough down")
+
+		invalid := base
+		invalid.Walkthrough = &views.WalkthroughInfo{
+			Up:           "",
+			Down:         "bin/walkthrough down",
+			Environments: []string{},
+			Valid:        false,
+			Problems:     []string{"walkthrough.up must be non-blank"},
+		}
+		require.Contains(t, renderStatusHuman(invalid), "\nWalkthrough: declared but invalid; run tiller check readiness")
+	})
+
+	t.Run("cli status json and human on scratch project", func(t *testing.T) {
+		dir := t.TempDir()
+		t.Chdir(dir)
+		_, _, code := execCLI(t, "init", "--name", "P", "--key", "p", "--kind", "greenfield")
+		require.Equal(t, 0, code)
+
+		undeclaredJSON, _, code := execCLI(t, "status", "--json")
+		require.Equal(t, 0, code)
+		require.NotContains(t, undeclaredJSON, `"walkthrough"`)
+
+		manifestPath := filepath.Join(dir, ".tiller", "tiller.yml")
+		raw, err := os.ReadFile(manifestPath)
+		require.NoError(t, err)
+		updated := string(raw) + "\nwalkthrough:\n  up: \"bin/walkthrough up\"\n  down: \"bin/walkthrough down\"\n  environments: [staging]\n  shared_store: false\n"
+		require.NoError(t, os.WriteFile(manifestPath, []byte(updated), 0o644))
+
+		jsonOut, _, code := execCLI(t, "status", "--json")
+		require.Equal(t, 0, code)
+		var env struct {
+			OK   bool `json:"ok"`
+			Data struct {
+				Walkthrough *views.WalkthroughInfo `json:"walkthrough"`
+			} `json:"data"`
+		}
+		require.NoError(t, json.Unmarshal([]byte(jsonOut), &env))
+		require.True(t, env.OK)
+		require.Equal(t, &views.WalkthroughInfo{
+			Up:           "bin/walkthrough up",
+			Down:         "bin/walkthrough down",
+			Environments: []string{"staging"},
+			SharedStore:  false,
+			Valid:        true,
+		}, env.Data.Walkthrough)
+
+		humanOut, _, code := execCLI(t, "status")
+		require.Equal(t, 0, code)
+		require.Contains(t, humanOut, "Walkthrough: declared")
+		require.NotContains(t, humanOut, "bin/walkthrough up")
+	})
 }

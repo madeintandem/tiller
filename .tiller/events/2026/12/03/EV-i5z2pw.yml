@@ -1,0 +1,13 @@
+id: EV-i5z2pw
+type: check.task
+at: 2026-12-03T20:31:38.090949Z
+contributor: jc
+command: check task T-7k4vsp
+targets:
+    - T-7k4vsp
+before:
+    status: in_progress
+after:
+    status: check
+files:
+    - path: .tiller/epics/walkthrough/features/declaration/tasks/manifest-block/task.yml

@@ -1,0 +1,13 @@
+id: EV-ud3kk1
+type: check.task
+at: 2026-12-03T20:53:46.729706Z
+contributor: jc
+command: check task T-zgs8sg
+targets:
+    - T-zgs8sg
+before:
+    status: in_progress
+after:
+    status: check
+files:
+    - path: .tiller/epics/walkthrough/features/skill/tasks/orientation-entry/task.yml

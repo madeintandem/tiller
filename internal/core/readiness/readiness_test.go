@@ -197,3 +197,20 @@ func TestRemovingAncestorCreatorDoesNotLeaveAssignmentGap(t *testing.T) {
 	require.True(t, rep.Ready)
 	require.Empty(t, rep.Gaps)
 }
+
+func TestWalkthroughValidationReachesReadiness(t *testing.T) {
+	manifest := completeManifest + `walkthrough:
+  up: ""
+  down: "bin/walkthrough down"
+  environments: [staging, PROD, ""]
+`
+	rep := Check(loadRepo(t, manifest, true), nil)
+	require.False(t, rep.Ready)
+	require.Len(t, rep.Gaps, 3)
+	for _, g := range rep.Gaps {
+		require.Equal(t, store.ReasonInvalidWalkthrough, g.Reason)
+	}
+	require.Contains(t, rep.Gaps[0].Message, "walkthrough.up")
+	require.Contains(t, rep.Gaps[1].Message, "PROD")
+	require.Contains(t, rep.Gaps[2].Message, "walkthrough.environments[2]")
+}

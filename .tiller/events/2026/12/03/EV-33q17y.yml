@@ -1,0 +1,15 @@
+id: EV-33q17y
+type: start.task
+at: 2026-12-03T20:50:06.101046Z
+contributor: jc
+command: start task T-zgs8sg
+targets:
+    - T-zgs8sg
+before:
+    status: ready
+after:
+    branch: tiller/walkthrough/skill/orientation-entry
+    started: true
+    status: in_progress
+files:
+    - path: .tiller/epics/walkthrough/features/skill/tasks/orientation-entry/task.yml

@@ -1,0 +1,24 @@
+id: EV-odf2ty
+type: link.surface.feature
+at: 2026-12-03T20:10:18.232118Z
+contributor: jc
+command: link feature F-zonir2
+targets:
+    - F-zonir2
+after:
+    surface:
+        - internal/skills
+        - internal/gen/orientation.go
+        - internal/gen/orientation_test.go
+        - docs/spec/skill-set.md
+        - internal/skills/skills.go
+        - docs/spec/distribution.md
+        - docs/spec/cli-surface.md
+        - docs/tiller-commands.md
+        - README.md
+        - site/src/content/docs/skills.md
+        - site/src/content/docs/quickstart.md
+        - site/src/content/docs/source-quickstart.md
+        - site/src/pages/index.astro
+files:
+    - path: .tiller/epics/walkthrough/features/skill/feature.yml

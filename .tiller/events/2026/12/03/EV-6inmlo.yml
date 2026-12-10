@@ -1,0 +1,13 @@
+id: EV-6inmlo
+type: configure.epic
+at: 2026-12-03T20:15:07.459776Z
+contributor: jc
+command: configure epic walkthrough --review-grain epic
+targets:
+    - E-jh5ldi
+before:
+    review_grain: ""
+after:
+    review_grain: epic
+files:
+    - path: .tiller/epics/walkthrough/epic.yml

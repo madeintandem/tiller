@@ -1,0 +1,13 @@
+id: EV-a4mq6z
+type: approve.task
+at: 2026-12-03T20:25:07.510142Z
+contributor: jc
+command: approve task T-j7lujo
+targets:
+    - T-j7lujo
+before:
+    status: proposed
+after:
+    status: ready
+files:
+    - path: .tiller/epics/walkthrough/features/skill/tasks/reference-docs/task.yml

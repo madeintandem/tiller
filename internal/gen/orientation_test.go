@@ -51,7 +51,7 @@ func TestOrientationRoutesExplicitCodeReviewsOutsideTheWalk(t *testing.T) {
 	text := Orientation()
 	for _, want := range []string{
 		"`tiller guide code-review`",
-		"`tiller guide` serves eleven skills:",
+		"`tiller guide` serves twelve skills:",
 		"- `code-review`: the developer explicitly asks",
 		"`.tiller/reviews/`",
 		"Do not invent a `tiller readout code-review` command.",
@@ -70,7 +70,7 @@ func TestOrientationKeepsOnlyTheMaintenanceBoundary(t *testing.T) {
 	text := strings.Join(strings.Fields(Orientation()), " ") // the file hard-wraps prose
 	for _, want := range []string{
 		"Maintenance is an explicit request. `tiller upgrade` updates the binary and this checkout; `tiller upgrade --project-only` refreshes this checkout with the running binary; `tiller join` selects identity and is never the refresh remedy. For anything more, load `tiller guide upgrade`.",
-		"`tiller guide` serves eleven skills:",
+		"`tiller guide` serves twelve skills:",
 		"- `upgrade`: the developer explicitly asks to upgrade Tiller",
 		"goes directly to `tiller guide upgrade`, outside the ranked list.",
 		"`upgrade` is not a lifecycle seam either",
@@ -348,7 +348,7 @@ func TestOrientationNamesTheCompactionStagingException(t *testing.T) {
 func TestOrientationGeneration64(t *testing.T) {
 	got, ok := OrientationStampGeneration([]byte(Orientation()))
 	require.True(t, ok)
-	require.Equal(t, 64, got)
+	require.GreaterOrEqual(t, got, 64)
 	require.Contains(t, normalizedOrientation(), "If an aggregate, or the fix for a bug, chore, or tweak, finally merged before its Tiller review was recorded, a merge report alone does not authorize recording it")
 	text := strings.Join(strings.Fields(Orientation()), " ")
 	require.Contains(t, text, "## Terms")
@@ -750,5 +750,27 @@ func TestOrientationCarriesTheCorrectionTable(t *testing.T) {
 		"- **Genuine structural reshape:**",
 	} {
 		require.NotContainsf(t, text, gone, "orientation no longer carries %q", gone)
+	}
+}
+
+func TestOrientationGeneration65(t *testing.T) {
+	got, ok := OrientationStampGeneration([]byte(Orientation()))
+	require.True(t, ok)
+	require.Equal(t, 65, got)
+}
+
+func TestOrientationWalkthrough(t *testing.T) {
+	text := normalizedOrientation()
+	for _, want := range []string{
+		"`tiller guide` serves twelve skills:",
+		"- `walkthrough`: the developer explicitly asks to set up the walkthrough harness",
+		"goes directly to `tiller guide walkthrough`, outside the ranked list.",
+		"It authorizes only that request; never claim, start, specify, approve, or attest anything.",
+		"`walkthrough` is not a lifecycle seam either",
+		"Do not invent a `tiller readout walkthrough` command.",
+		"An explicitly requested `walkthrough` writes only under `.tiller/walkthroughs/`",
+		"- `walkthroughs/` holds local, gitignored, generated walkthrough output",
+	} {
+		require.Containsf(t, text, want, "orientation pins %q", want)
 	}
 }

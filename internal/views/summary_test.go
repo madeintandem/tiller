@@ -212,3 +212,81 @@ func TestSummaryCarriesRecordedRootOrderAndItsRefs(t *testing.T) {
 	require.NoError(t, err)
 	require.NotContains(t, string(fraw), `"order":`)
 }
+
+func TestWalkthroughStatusSummary(t *testing.T) {
+	t.Run("valid block with environments", func(t *testing.T) {
+		tree := &store.Tree{
+			Manifest: &store.Manifest{
+				Walkthrough: &store.WalkthroughBlock{
+					Up:           "bin/walkthrough up",
+					Down:         "bin/walkthrough down",
+					Environments: []string{"staging"},
+					SharedStore:  true,
+				},
+			},
+		}
+		s := views.Summary(tree)
+		require.NotNil(t, s.Walkthrough)
+		require.Equal(t, &views.WalkthroughInfo{
+			Up:           "bin/walkthrough up",
+			Down:         "bin/walkthrough down",
+			Environments: []string{"staging"},
+			SharedStore:  true,
+			Valid:        true,
+		}, s.Walkthrough)
+
+		raw, err := json.Marshal(s)
+		require.NoError(t, err)
+		require.Contains(t, string(raw), `"walkthrough":{"up":"bin/walkthrough up","down":"bin/walkthrough down","environments":["staging"],"shared_store":true,"valid":true}`)
+		require.NotContains(t, string(raw), `"problems"`)
+	})
+
+	t.Run("valid block with no environments marshals empty array", func(t *testing.T) {
+		tree := &store.Tree{
+			Manifest: &store.Manifest{
+				Walkthrough: &store.WalkthroughBlock{
+					Up:   "bin/walkthrough up",
+					Down: "bin/walkthrough down",
+				},
+			},
+		}
+		s := views.Summary(tree)
+		require.NotNil(t, s.Walkthrough)
+		require.NotNil(t, s.Walkthrough.Environments)
+		require.Empty(t, s.Walkthrough.Environments)
+
+		raw, err := json.Marshal(s)
+		require.NoError(t, err)
+		require.Contains(t, string(raw), `"environments":[]`)
+	})
+
+	t.Run("invalid block carries valid false and problems", func(t *testing.T) {
+		tree := &store.Tree{
+			Manifest: &store.Manifest{
+				Walkthrough: &store.WalkthroughBlock{
+					Up:           "",
+					Down:         "bin/walkthrough down",
+					Environments: []string{"production"},
+				},
+			},
+		}
+		s := views.Summary(tree)
+		require.NotNil(t, s.Walkthrough)
+		require.False(t, s.Walkthrough.Valid)
+		require.Equal(t, tree.Manifest.Walkthrough.Problems(), s.Walkthrough.Problems)
+
+		raw, err := json.Marshal(s)
+		require.NoError(t, err)
+		require.Contains(t, string(raw), `"valid":false`)
+		require.Contains(t, string(raw), `"problems":[`)
+	})
+
+	t.Run("absent block omits walkthrough key", func(t *testing.T) {
+		s := views.Summary(&store.Tree{Manifest: &store.Manifest{}})
+		require.Nil(t, s.Walkthrough)
+
+		raw, err := json.Marshal(s)
+		require.NoError(t, err)
+		require.NotContains(t, string(raw), `"walkthrough"`)
+	})
+}
