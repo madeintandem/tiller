@@ -14,8 +14,8 @@ skills), with stubs where an id, key, or text goes. When this page and
 | [`tiller approve`](#specify) | Approve a proposed plan across its start gate, an amendment, or a design doc. |
 | [`tiller archive`](#the-done-crossing-and-rollups) | Move a done epic to archived. |
 | [`tiller attest`](#acceptance-and-gates) | Record a human attestation for a gate or a criterion. |
-| [`tiller cancel`](#the-done-crossing-and-rollups) | Terminate a node or an open question. |
 | [`tiller batch`](#batches) | Add members to a batch of bugs, chores, or tweaks, or remove them. |
+| [`tiller cancel`](#the-done-crossing-and-rollups) | Terminate a node or an open question. |
 | [`tiller check`](#execute-the-task-loop) | Run and record a node's gates, or check project readiness. |
 | [`tiller claim`](#ownership) | Reserve a task, bug, chore, tweak, or batch before it starts. |
 | [`tiller compact`](#compact) | Fold old event files into immutable day segments. |
@@ -23,6 +23,7 @@ skills), with stubs where an id, key, or text goes. When this page and
 | [`tiller configure`](#configure) | Record the review grain at the project, epic, or feature home. |
 | [`tiller drift`](#reads) | Sweep the enabled drift checks and report what moved. |
 | [`tiller eval`](#acceptance-and-gates) | Run a node's acceptance criteria and hand off the rubric evals. |
+| [`tiller grade`](#bugs-chores-and-tweaks) | Set a bug's severity (`blocker`, `important`, `medium`, `minor`). |
 | [`tiller guide`](#orient-and-guidance) | Print a skill, or list your next moves and name the skill that fits. |
 | [`tiller help`](#help-and-shell-completion) | Help about any command. |
 | [`tiller init`](#onboard) | Scaffold a new `.tiller/` workspace. |

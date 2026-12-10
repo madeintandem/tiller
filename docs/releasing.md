@@ -98,15 +98,20 @@ gets ten days of scrutiny before it can land, and contributors who set npm's
 `min-release-age` to the same ten days can install every version it names. Review and
 merge them like any other PR, with two exceptions.
 
-A `ui/` PR fails CI's "ui/dist and generated notices match ui/src" gate until
-the embedded console and notices are rebuilt on the branch. CI builds on Node 22, so build with the same major
-to reproduce its bytes:
+A `ui/` or Go module PR fails CI's "ui/dist and generated notices match ui/src"
+gate until the embedded console and notices are rebuilt on the branch, and a
+`site/` PR fails the website notices check until the site is rebuilt. CI builds
+on Node 22, so build with the same major to reproduce its bytes:
 
 ```sh
 gh pr checkout <number>
+# For ui/ or Go module PRs:
 (cd ui && npm ci && npm run build)
 git add ui/dist ui/public THIRD_PARTY_NOTICES.txt site/src/fonts site/public/fonts
-git commit -s -m "Build: regenerate ui/dist for the dependency bump"
+# For site/ PRs:
+(cd site && npm ci && npm run build)
+git add site/public/THIRD_PARTY_NOTICES.txt site/src/fonts site/public/fonts
+git commit -s -m "Build: regenerate assets and notices for the dependency bump"
 git push
 ```
 
