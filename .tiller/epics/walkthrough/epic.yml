@@ -9,3 +9,163 @@ order:
     - F-zonir2
 review_grain: epic
 branch: tiller/reviews/epics/walkthrough
+pr: 39
+recovered_review:
+    branch: tiller/reviews/epics/walkthrough
+    head:
+        kind: git_commit
+        value: git:51c586ff48f886d293fa77541ae37e8ccc884987
+    merge_commit:
+        kind: git_commit
+        value: git:3b06511d6d4a6b2a3e50effdf0ed9b4588cda520
+    integration_branch: main
+    basis: ancestry
+    recovered_by: jc
+    recovered_at: 2026-12-10T02:26:01.690038Z
+    reason: 'PR #39 merged into main before formal epic submission and human acceptance'
+    tasks:
+        - id: T-7k4vsp
+          path: .tiller/epics/walkthrough/features/declaration/tasks/manifest-block/task.yml
+          state:
+            kind: git_blob
+            value: git:db01ce65672054cc4e61096a2fd3feeef4c7bf61
+            path: .tiller/epics/walkthrough/features/declaration/tasks/manifest-block/task.yml
+            observed_at: 2026-12-10T02:26:00.672659Z
+        - id: T-f5cdg2
+          path: .tiller/epics/walkthrough/features/skill/tasks/skill-text/task.yml
+          state:
+            kind: git_blob
+            value: git:67b8dc4e44ab0f7ab0110746f30927f224c65864
+            path: .tiller/epics/walkthrough/features/skill/tasks/skill-text/task.yml
+            observed_at: 2026-12-10T02:26:00.911979Z
+        - id: T-fxr88r
+          path: .tiller/epics/walkthrough/features/declaration/tasks/output-home/task.yml
+          state:
+            kind: git_blob
+            value: git:f9464cd0a684f82eeee7ab2243ec68f4c2db774a
+            path: .tiller/epics/walkthrough/features/declaration/tasks/output-home/task.yml
+            observed_at: 2026-12-10T02:26:00.719554Z
+        - id: T-j7lujo
+          path: .tiller/epics/walkthrough/features/skill/tasks/reference-docs/task.yml
+          state:
+            kind: git_blob
+            value: git:e097788651b57ee49175896269f6465aa65f05db
+            path: .tiller/epics/walkthrough/features/skill/tasks/reference-docs/task.yml
+            observed_at: 2026-12-10T02:26:00.86593Z
+        - id: T-zgncha
+          path: .tiller/epics/walkthrough/features/declaration/tasks/status-field/task.yml
+          state:
+            kind: git_blob
+            value: git:5cebe257e6403ba02346202b0365edfd759618fa
+            path: .tiller/epics/walkthrough/features/declaration/tasks/status-field/task.yml
+            observed_at: 2026-12-10T02:26:00.769789Z
+        - id: T-zgs8sg
+          path: .tiller/epics/walkthrough/features/skill/tasks/orientation-entry/task.yml
+          state:
+            kind: git_blob
+            value: git:6153d75e607b126c73c3287667b319b520217ba3
+            path: .tiller/epics/walkthrough/features/skill/tasks/orientation-entry/task.yml
+            observed_at: 2026-12-10T02:26:00.817655Z
+    policy_snapshots:
+        - path: .tiller/tiller.yml
+          source:
+            kind: git_blob
+            value: git:02c5547ca37e0c1f171d243470d589829f1aceac
+            path: .tiller/tiller.yml
+            observed_at: 2026-12-10T02:26:00.429175Z
+        - node_id: F-dgfk95
+          path: .tiller/epics/walkthrough/features/declaration/feature.eval.md
+          source:
+            kind: git_blob
+            value: git:89e3ebc93183d6fa36cb27f8e01ae206bda5a510
+            path: .tiller/epics/walkthrough/features/declaration/feature.eval.md
+            observed_at: 2026-12-10T02:26:01.539362Z
+        - node_id: F-dgfk95
+          path: .tiller/epics/walkthrough/features/declaration/feature.yml
+          source:
+            kind: git_blob
+            value: git:0431c2f3e848812168587e39406173c6b4b4007b
+            path: .tiller/epics/walkthrough/features/declaration/feature.yml
+            observed_at: 2026-12-10T02:26:00.568657Z
+          observations:
+            - gate: evals
+              status: pending
+              unresolved_criteria:
+                - C6
+              evidence_refs:
+                - artifacts/tiller/evals/F-dgfk95-C6-out-2f99aedac1ab0e5618818676e7f09701e9a7e1f07b3077c01952eb5d58a84a2f.json
+                - artifacts/tiller/gates/eval-C1-fbdf386-out-daad9d436ac3652245d2e6710b8aaf4fceaee05f2e58cd84f6cb27255e7f88a1.txt
+                - artifacts/tiller/gates/eval-C2-fbdf386-out-b56db0d94547e123d9360d0cb0ca64dafe1031ebbc6953901a6a1861152b7f85.txt
+                - artifacts/tiller/gates/eval-C3-fbdf386-out-99f610effebd75ce2f623a5c481c4dc89f44a76da5cb054e165422e138bf440f.txt
+                - artifacts/tiller/gates/eval-C4-fbdf386-out-46c93557e59d8b9af55ff7e89ac89531ebb0c132a08a6b154a35b0ac65138125.txt
+                - artifacts/tiller/gates/eval-C5-fbdf386-out-79198f2db2a35f767b4b4c5c53c914b4f5f162bb2c4ca9e7ae3966acfeb29712.txt
+        - node_id: F-zonir2
+          path: .tiller/epics/walkthrough/features/skill/feature.eval.md
+          source:
+            kind: git_blob
+            value: git:9a768f0b8eeb56efa277f25ad6abc26b9e0aa1c0
+            path: .tiller/epics/walkthrough/features/skill/feature.eval.md
+            observed_at: 2026-12-10T02:26:01.586236Z
+        - node_id: F-zonir2
+          path: .tiller/epics/walkthrough/features/skill/feature.yml
+          source:
+            kind: git_blob
+            value: git:54def3eee56763a477ff8e17866fcda06ebf9dd4
+            path: .tiller/epics/walkthrough/features/skill/feature.yml
+            observed_at: 2026-12-10T02:26:00.620385Z
+          observations:
+            - gate: evals
+              status: pending
+              unresolved_criteria:
+                - C5
+                - C6
+                - C7
+              evidence_refs:
+                - artifacts/tiller/evals/F-zonir2-C5-out-e0c6b227faccfbe270a2c3553dd5582d387d45f08b7f3ab6f971646eabc3d753.json
+                - artifacts/tiller/evals/F-zonir2-C7-out-6fbfb9a1ebb73c32f834d02d8e4224ceb5c2d3bde0279e3adc38509570d3ba11.json
+                - artifacts/tiller/gates/eval-C1-3b4d0fd-out-20f1686558f2c5e1f57731f5fe032c6c638ef65e18cfee15b2b1e3ec6f560244.txt
+                - artifacts/tiller/gates/eval-C2-3b4d0fd-out-869c03507740f7b6cdd06353f9956f4f8e6e3db41af258e469ef3ff6c232b2d3.txt
+                - artifacts/tiller/gates/eval-C3-3b4d0fd-out-a1b9d220d10bba6be841c690e33af39e04871dd71a0d67bb7826ac4f8cda5935.txt
+                - artifacts/tiller/gates/eval-C4-3b4d0fd-out-90f364d76610c93f76e23189794a048687900190fa4638d33a6d7989a3395f8e.txt
+        - node_id: T-7k4vsp
+          path: .tiller/epics/walkthrough/features/declaration/tasks/manifest-block/task.yml
+          source:
+            kind: git_blob
+            value: git:db01ce65672054cc4e61096a2fd3feeef4c7bf61
+            path: .tiller/epics/walkthrough/features/declaration/tasks/manifest-block/task.yml
+            observed_at: 2026-12-10T02:26:00.672659Z
+        - node_id: T-f5cdg2
+          path: .tiller/epics/walkthrough/features/skill/tasks/skill-text/task.yml
+          source:
+            kind: git_blob
+            value: git:67b8dc4e44ab0f7ab0110746f30927f224c65864
+            path: .tiller/epics/walkthrough/features/skill/tasks/skill-text/task.yml
+            observed_at: 2026-12-10T02:26:00.911979Z
+        - node_id: T-fxr88r
+          path: .tiller/epics/walkthrough/features/declaration/tasks/output-home/task.yml
+          source:
+            kind: git_blob
+            value: git:f9464cd0a684f82eeee7ab2243ec68f4c2db774a
+            path: .tiller/epics/walkthrough/features/declaration/tasks/output-home/task.yml
+            observed_at: 2026-12-10T02:26:00.719554Z
+        - node_id: T-j7lujo
+          path: .tiller/epics/walkthrough/features/skill/tasks/reference-docs/task.yml
+          source:
+            kind: git_blob
+            value: git:e097788651b57ee49175896269f6465aa65f05db
+            path: .tiller/epics/walkthrough/features/skill/tasks/reference-docs/task.yml
+            observed_at: 2026-12-10T02:26:00.86593Z
+        - node_id: T-zgncha
+          path: .tiller/epics/walkthrough/features/declaration/tasks/status-field/task.yml
+          source:
+            kind: git_blob
+            value: git:5cebe257e6403ba02346202b0365edfd759618fa
+            path: .tiller/epics/walkthrough/features/declaration/tasks/status-field/task.yml
+            observed_at: 2026-12-10T02:26:00.769789Z
+        - node_id: T-zgs8sg
+          path: .tiller/epics/walkthrough/features/skill/tasks/orientation-entry/task.yml
+          source:
+            kind: git_blob
+            value: git:6153d75e607b126c73c3287667b319b520217ba3
+            path: .tiller/epics/walkthrough/features/skill/tasks/orientation-entry/task.yml
+            observed_at: 2026-12-10T02:26:00.817655Z
