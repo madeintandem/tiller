@@ -12,6 +12,11 @@
     "prebuild": "node scripts/sync-docs.mjs && node scripts/fetch-pagefind-source.mjs",
     "sync": "node scripts/sync-docs.mjs"
   },
+  "overrides": {
+    "svgo": {
+      "css-what": "8.1.0"
+    }
+  },
   "dependencies": {
     "@astrojs/starlight": "^0.43.1",
     "astro": "^7.4.13",
