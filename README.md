@@ -28,7 +28,7 @@ repo.
 
 ## Install
 
-The current release is **v1.1.0**, for macOS and Linux on amd64 and arm64.
+The current release is **v1.2.0**, for macOS and Linux on amd64 and arm64.
 
 ```sh
 # macOS, with Homebrew
@@ -44,7 +44,7 @@ a regular user, it installs to `~/.local/bin`, so add that to your `PATH` if
 it isn't there already. Go 1.27 users can also run
 `go install github.com/madeintandem/tiller/cmd/tiller@latest`, and checksummed
 archives are on the [releases page](https://github.com/madeintandem/tiller/releases).
-Check that `tiller --version` reports 1.1.0.
+Check that `tiller --version` reports 1.2.0.
 
 ## Start on the repo you already have
 

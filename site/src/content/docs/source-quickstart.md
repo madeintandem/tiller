@@ -5,9 +5,9 @@ description: Run the current source build through project setup, human gates, ta
 
 From a repository to a tree you can see. The walkthrough uses a greenfield scratch project called Acme, with an existing-code path below; ids and commit hashes are illustrative.
 
-This page documents version **1.1.0**, schema **16**, orientation generation
+This page documents version **1.2.0**, schema **16**, orientation generation
 **65**, and **twelve embedded skills**. The shorter [Quickstart](/tiller/quickstart/)
-installs the v1.1.0 release instead of building from source.
+installs the v1.2.0 release instead of building from source.
 
 ## Build the matching source
 
@@ -21,7 +21,7 @@ cp /tmp/tiller-source /tmp/tiller-source-bin/tiller
 export PATH="/tmp/tiller-source-bin:$PATH"
 ```
 
-Verify the version is **1.1.0** before using the commands below. Use a disposable
+Verify the version is **1.2.0** before using the commands below. Use a disposable
 project; do not upgrade an existing team's checkout merely to try the walkthrough.
 
 ## Turn a repository into a tiller project

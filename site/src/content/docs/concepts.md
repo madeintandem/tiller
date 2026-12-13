@@ -427,6 +427,8 @@ binary. `join` selects identity; it is not routine maintenance. The
   amendments/           reviewed, recorded changes to the plan
   decisions/            open questions and architecture decision records
   reviews/              code-review files written by the code-review skill
+  usage/                captured agent token usage, one file per session (opt-in)
+  walkthroughs/         local generated walkthrough scenarios and stops (gitignored)
   events/YYYY/MM/DD/    one immutable event per file
   epics/<key>/
     epic.md  epic.yml
@@ -440,6 +442,8 @@ binary. `join` selects identity; it is not routine maintenance. The
     chore.md  chore.yml
   tweaks/<key>/
     tweak.md  tweak.yml
+  batches/<key>/
+    batch.yml
 ```
 
 The design documents under [Design](/tiller/spec/artifact-schema/) carry every field, state, and rule in full. This page is the shape of it.

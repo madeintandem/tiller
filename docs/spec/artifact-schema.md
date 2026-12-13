@@ -1292,6 +1292,12 @@ For batches, settled 2026-11-19 (JC):
 - Returning a member to triage is refused once its batch has started; `batch --remove` is the path. Merged review recovery does not apply to a batch.
 - The record is folded into schema 16, which was merged and unreleased when batches landed: the `batches/` folder, the shelf `batch` pointer, and the `batched` done basis are additive and ride the same stamp.
 
+For walkthroughs, settled 2026-11-30 to 2026-12-03 (JC):
+
+- Walkthroughs are enabled per project by an optional `walkthrough:` block in `.tiller/tiller.yml` carrying required non-blank `up` and `down` commands, optional extra `environments` (where `production` and `prod` are refused case-insensitively), and optional `shared_store` (default `false`, human opt-in to tagged records in a shared store).
+- An invalid `walkthrough:` declaration surfaces as an `invalid_walkthrough` readiness gap rather than refusing tree loads, and `tiller status` and `tiller status --json` report the declared block so the skill can read it without parsing YAML by hand.
+- Local generated walkthrough files live under `.tiller/walkthroughs/` (managed in `.gitignore` by `join` and `upgrade --project-only`), excluded from corpus walking, search, and the console. Because `walkthrough:` is optional and additive, no schema version bump is required.
+
 ---
 
 ## What's next

@@ -85,3 +85,6 @@ CLAUDE.local.md
 /.tiller/local.yml
 # Tiller skill shims (installed per machine by `tiller join`; not source).
 /.claude/skills/tiller-*/
+
+# Generated walkthrough output (scenarios, stops, throwaway credentials); local and never committed.
+/.tiller/walkthroughs/
