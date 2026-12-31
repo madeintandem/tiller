@@ -1,0 +1,14 @@
+id: EV-xvkgle
+type: submit.chore
+at: 2026-12-31T19:40:51.160413Z
+contributor: jc
+command: submit chore CH-urx1v1
+targets:
+    - CH-urx1v1
+before:
+    status: check
+after:
+    pr: 48
+    status: in_review
+files:
+    - path: .tiller/chores/update-dependencies/chore.yml
