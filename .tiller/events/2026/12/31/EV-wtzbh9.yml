@@ -1,0 +1,13 @@
+id: EV-wtzbh9
+type: start.chore
+at: 2026-12-31T19:36:56.757657Z
+contributor: jc
+command: start chore CH-urx1v1
+targets:
+    - CH-urx1v1
+before:
+    status: ready
+after:
+    status: in_progress
+files:
+    - path: .tiller/chores/update-dependencies/chore.yml
