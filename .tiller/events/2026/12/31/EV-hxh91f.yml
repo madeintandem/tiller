@@ -1,0 +1,13 @@
+id: EV-hxh91f
+type: check.chore
+at: 2026-12-31T19:40:29.75823Z
+contributor: jc
+command: check chore CH-urx1v1
+targets:
+    - CH-urx1v1
+before:
+    status: in_progress
+after:
+    status: check
+files:
+    - path: .tiller/chores/update-dependencies/chore.yml
