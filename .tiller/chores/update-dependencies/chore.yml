@@ -1,0 +1,7 @@
+id: CH-urx1v1
+key: chores/update-dependencies
+title: Update dependencies and clear open security advisories
+status: proposed
+blocked: false
+started: false
+proposed_by: jc

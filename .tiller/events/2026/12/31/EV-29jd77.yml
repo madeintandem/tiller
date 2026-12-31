@@ -1,0 +1,13 @@
+id: EV-29jd77
+type: add.chore
+at: 2026-12-31T19:36:31.745149Z
+contributor: jc
+command: add chore update-dependencies
+targets:
+    - CH-urx1v1
+after:
+    key: chores/update-dependencies
+    status: proposed
+files:
+    - path: .tiller/chores/update-dependencies/chore.md
+    - path: .tiller/chores/update-dependencies/chore.yml
