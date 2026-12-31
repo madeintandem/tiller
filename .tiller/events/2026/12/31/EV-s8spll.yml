@@ -1,0 +1,11 @@
+id: EV-s8spll
+type: claim.chore
+at: 2026-12-31T19:36:56.69456Z
+contributor: jc
+command: claim chore chores/update-dependencies
+targets:
+    - CH-urx1v1
+after:
+    owner: jc
+files:
+    - path: .tiller/chores/update-dependencies/chore.yml

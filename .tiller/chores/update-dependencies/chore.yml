@@ -1,0 +1,66 @@
+id: CH-urx1v1
+key: chores/update-dependencies
+title: Update dependencies and clear open security advisories
+status: in_review
+blocked: false
+started: true
+owner: jc
+proposed_by: jc
+accepted_against:
+    spec:
+        kind: git_blob
+        value: git:762026d8625df6ccc18af18a5fe2d53332655288
+        path: .tiller/chores/update-dependencies/chore.md
+        observed_at: 2026-12-31T19:36:51.026896Z
+    commit:
+        kind: git_commit
+        value: git:93d2851
+        observed_at: 2026-12-31T19:36:51.049771Z
+branch: tiller/chores/update-dependencies
+pr: 48
+gates:
+    build:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-31T19:37:01.98758Z
+        against:
+            kind: git_commit
+            value: git:3668cbc
+            observed_at: 2026-12-31T19:37:01.854901Z
+        code: sha256:0c0270a2abad1774b8c9db1fedffc3d0d8eb3c11863de6f1ca0ccab24909f4b7
+        config: sha256:18320c22f2caf93ef8889a10bef882a38b42ed91315ccd9812f0f36b70cd0293
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/build-3668cbc-out-7667e0c0b29b6ae418b58ff64e7457afeaca2a3700e6f2b523bc7980446fd6f6.txt
+    lint:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-31T19:37:01.98758Z
+        against:
+            kind: git_commit
+            value: git:3668cbc
+            observed_at: 2026-12-31T19:37:01.854901Z
+        code: sha256:0c0270a2abad1774b8c9db1fedffc3d0d8eb3c11863de6f1ca0ccab24909f4b7
+        config: sha256:3e2200b186b8956fc97ea2649af0d75769e37e0a9be48ccbe6e28938a4fa9120
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/lint-3668cbc-out-685d158f951e3eb11749d2e519a64eba4f57dcc93cd562eaee2cc9457f72846e.txt
+    tests:
+        required: true
+        kind: command
+        status: pass
+        run_by: jc
+        run_at: 2026-12-31T19:37:01.98758Z
+        against:
+            kind: git_commit
+            value: git:3668cbc
+            observed_at: 2026-12-31T19:37:01.854901Z
+        code: sha256:0c0270a2abad1774b8c9db1fedffc3d0d8eb3c11863de6f1ca0ccab24909f4b7
+        config: sha256:6031ffcd18b874f5607c7dcacb78599ef98ded9055b2ccf545771b8b5135c512
+        evidence:
+            - kind: command_output
+              ref: artifacts/tiller/gates/tests-3668cbc-out-43b5fc658d56d4554c7b3104831643fb3a5e2d7de50c2d5e2eb81463f34c4bb0.txt
