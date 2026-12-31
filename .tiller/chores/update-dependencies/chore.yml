@@ -1,7 +1,7 @@
 id: CH-urx1v1
 key: chores/update-dependencies
 title: Update dependencies and clear open security advisories
-status: in_review
+status: done
 blocked: false
 started: true
 owner: jc
@@ -18,6 +18,7 @@ accepted_against:
         observed_at: 2026-12-31T19:36:51.049771Z
 branch: tiller/chores/update-dependencies
 pr: 48
+done_basis: ancestry
 gates:
     build:
         required: true

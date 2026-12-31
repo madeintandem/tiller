@@ -1,0 +1,14 @@
+id: EV-auyot2
+type: sync.chore
+at: 2026-12-31T19:45:24.785767Z
+contributor: jc
+command: sync chore CH-urx1v1
+targets:
+    - CH-urx1v1
+before:
+    status: in_review
+after:
+    basis: ancestry
+    status: done
+files:
+    - path: .tiller/chores/update-dependencies/chore.yml
