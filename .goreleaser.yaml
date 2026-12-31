@@ -106,8 +106,9 @@ homebrew_casks:
     description: "Human-centered software factory for teams and AI coding agents"
     binaries:
       - tiller
-    # postflight_steps, not the deprecated postflight block. Homebrew older
-    # than 5.1.14 cannot load a cask that uses it.
+    # postflight_steps, not the deprecated postflight block, needs Homebrew
+    # 5.1.14. GoReleaser 2.20 also writes `zap :not_required`, which needs
+    # Homebrew 7.0.11; older versions cannot load the cask.
     hooks:
       post:
         install_steps: |
